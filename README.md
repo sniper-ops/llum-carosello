@@ -4,7 +4,7 @@ Online: https://sniper-ops.github.io/llum-carosello/
 
 Pagina web statica (un solo `index.html`, niente build) con cui il cliente o il team monta un carosello Instagram scegliendo tra foto e video, e lo manda a Giacomo su WhatsApp con un codice e la lista dei file in ordine.
 
-Nata per Open Sound 2026 (Matera / Miglionico), poi usata anche per Kadmonia. La UX del montaggio viene dal "Tavolo luminoso C2C26".
+Ora contiene una sola scheda, Open Sound Festival 2026: 51 video in 4:3 (`os`). Le schede precedenti sono nella cronologia di git. La UX del montaggio viene dal "Tavolo luminoso C2C26".
 
 ## Struttura
 
@@ -19,8 +19,8 @@ Per provarlo in locale: `python3 -m http.server` dentro la cartella e apri http:
 
 - `SETS` (dentro lo script): una voce per scheda. Campi:
   - `label` nome della scheda, `ev` titolo nel messaggio WhatsApp, `items` elenco elementi.
-  - opzionali: `ar` formato delle slide (larghezza/altezza, default 0.8 = 4:5; Kadmonia 0.75 = 3:4), `pr` formato delle foto se diverso dalle slide, `kick` riga sopra il titolo.
-- Elementi: creati con `mk(codici, isVideo, prefissoNomeFile, prefissoId)` oppure scritti a mano con `{id, code, fn, v, r, img, vid}`:
+  - opzionali: `ar` formato delle slide (larghezza/altezza, default 0.8 = 4:5; Open Sound 1.3333 = 4:3), `pr` formato delle foto se diverso dalle slide, `kick` riga sopra il titolo.
+- Elementi: `{id, code, fn, v, r, img, vid}`, più i facoltativi `g` (titolo del gruppo nella griglia), `nm` (cosa si vede), `d` (durata) e `cut` (il video già tagliato, usato nell'anteprima Instagram):
   - `fn` nome file originale (finisce nel messaggio), `r` formato larghezza/altezza, `img`/`vid` percorsi delle anteprime.
 - Per una scheda nuova: `tools/make_previews.py` stampa la voce già completa (campi espliciti), da incollare in `SETS`.
 - Slide: `{id, h, x, y, z}`. `h` = 'L' / 'R' per le due metà di una foto divisa (si spostano sempre in coppia); `x`, `y` = inquadratura 0-100; `z` = zoom 1-2.2 (non sulle foto divise). Massimo 20 slide.
@@ -32,7 +32,7 @@ Per provarlo in locale: `python3 -m http.server` dentro la cartella e apri http:
 ## Archivio condiviso
 
 - `archivio/`: un Cloudflare Worker (`worker.js`) con database D1 (`schema.sql`). L'indirizzo va in `API` in `index.html`; se è vuoto il tool usa solo le proposte locali.
-- Si entra con il codice del team (segreto `CODE` del Worker, mai nel repo) o con il link d'invito `#team=...`, che lo salva nel browser. Chi ha il codice può vedere, modificare ed eliminare tutto.
+- Si entra con un link `#entra=...` (vale anche il vecchio `#team=...`), che salva il codice nel browser. I codici sono due, segreti del Worker, mai nel repo: `CODE` (team: modifica ed elimina tutto) e `CODE_GUEST` (cliente: vede tutte le proposte delle schede in `GUEST_SETS`, ne aggiunge, e modifica o elimina solo quelle create dal suo browser, riconosciuto da `x-me`).
 - Le proposte si riscaricano ogni 15 secondi. Se due persone cambiano la stessa, la seconda viene salvata a parte. Quelle eliminate restano nel database con `del = 1`.
 
 ## Identità
@@ -42,4 +42,3 @@ Presa da llumcollettivo.eu: cornice nera, grigi neutri, nessun colore, nessun an
 ## Da sapere
 
 - Le anteprime sono a bassa risoluzione: le cartelle di consegna vanno fatte dagli originali sul Mac.
-- I nomi di alcuni file Kadmonia hanno caratteri rovinati dall'apertura dello zip ("Nicolò", "©"): nel tool sono uguali ai file su disco.

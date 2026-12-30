@@ -5,6 +5,7 @@ workers_dev = true
 
 [vars]
 ORIGIN = "https://sniper-ops.github.io"
+GUEST_SETS = "os"
 
 [[d1_databases]]
 binding = "DB"

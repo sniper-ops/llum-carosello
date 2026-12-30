@@ -147,6 +147,7 @@ input[type=range]::-moz-range-thumb{width:7px;height:22px;background:var(--hi);b
 @media (max-width:1100px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:820px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px}}
 @media (max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gt{grid-column:1/-1;margin:18px 0 -6px;font-size:18px;font-weight:500;color:var(--fg)}.gt:first-child{margin-top:0}
 .ph{position:relative;cursor:pointer;display:flex;flex-direction:column;gap:6px;text-align:left}
 .thumb{position:relative;aspect-ratio:var(--ar);overflow:hidden;background:#000;outline:1px solid transparent;outline-offset:3px}
 .thumb img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;transition:opacity .15s}
@@ -210,7 +211,7 @@ pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--sans)
   <div class="top"><a class="logo" href="https://www.llumcollettivo.eu/" aria-label="llum collettivo, vai al sito"><svg viewBox="30.6 25.4 228.4 129.2" fill="currentColor" aria-hidden="true"><path d="M59.2,25.7h-9.4c-.2,0-.4.1-.4.3l-18.4,86.3c0,.3.1.5.4.5h9.4c.2,0,.4-.1.4-.3L59.6,26.2c0-.3-.1-.5-.4-.5Z"/><path d="M86.9,25.7h-9.4c-.2,0-.4.1-.4.3l-18.4,86.3c0,.3.1.5.4.5h9.4c.2,0,.4-.1.4-.3l18.4-86.3c0-.3-.1-.5-.4-.5Z"/><path d="M131,103.3c.2-.3.8-.1.7.3l-.8,8.8c0,.2.2.5.4.5h8.2c.2,0,.4-.1.4-.3l2.4-12.5,10.8-50.8c0-.3-.1-.5-.4-.5h-9.4c-.2,0-.4.1-.4.3l-7.4,34.8c-2.6,12.2-13.1,20-23.2,20s-14.4-7.2-12.3-16.9l8-37.7c0-.3-.1-.5-.4-.5h-9.4c-.2,0-.4.1-.4.3l-8.3,38.9c-3.2,15.3,4.8,26.4,19,26.4s17.8-4.4,22.5-11Z"/><path d="M241,47.2c-9.6,0-19.5,5.6-24.1,13.7-.2.3-.7.2-.8-.1-2-8.2-8.5-13.5-17.7-13.5s-16.8,4.5-21.4,11.3c-.2.3-.8.2-.7-.2l.5-9.1c0-.2-.2-.4-.4-.4h-7.4c-.2,0-.4.1-.4.3l-13.4,63.3c0,.3.1.5.4.5h9.4c.2,0,.4-.1.4-.3l7.2-33.8c2.6-12.2,12.3-21,22.2-21s13.2,7.2,11.1,17.2l-8,37.4c0,.3.1.5.4.5h9.3c.2,0,.4-.1.4-.3l7.2-33.8c2.6-12.2,12.2-21,21.9-21s12.9,6.8,10.8,16.7l-8.1,38c0,.3.1.5.4.5h9.4c.2,0,.4-.1.4-.3l8.3-39.2c3.1-14.4-3.2-26.2-17.3-26.2Z"/><path d="M117.8,135.1c-5,0-9.7,4-10.9,9.6-1.2,5.8,2,9.6,7,9.6s8.3-2.7,9.8-6.6c0,0,0-.2,0-.2l-2.8-.9c-.1,0-.2,0-.3.2-.9,2.8-3.5,4.6-6.2,4.6s-5.2-2.6-4.3-6.7c.8-4,3.9-6.8,7.2-6.8s4.3,1.9,4.1,4.4c0,.1,0,.2.2.1l3.1-.9c0,0,.2-.1.2-.2,0-3.7-2.8-6.3-6.9-6.3Z"/><path d="M137.6,135.1c-5.3,0-10,4-11.2,9.6-1.2,5.6,1.8,9.6,7.1,9.6s10-4,11.2-9.6c1.2-5.6-1.8-9.6-7.1-9.6ZM141.7,144.7c-.8,3.9-4,6.7-7.5,6.7s-5.5-2.8-4.7-6.7c.8-3.9,4-6.8,7.5-6.8s5.5,2.8,4.7,6.8Z"/><path d="M154.5,128.9h-2.6c-.1,0-.2,0-.2.2l-5.2,24.6c0,.1,0,.2.1.2h2.6c.1,0,.2,0,.2-.2l5.2-24.6c0-.1,0-.2-.1-.2Z"/><path d="M162.5,128.9h-2.6c-.1,0-.2,0-.2.2l-5.2,24.6c0,.1,0,.2.1.2h2.6c0,0,.2,0,.2-.2l5.2-24.6c0-.1,0-.2-.1-.2Z"/><path d="M173.8,135.1c-5.1,0-9.7,4.1-10.9,9.7-1.2,5.5,1.6,9.5,6.9,9.5s7.9-2.3,9.5-5.4c0,0,0-.2,0-.2l-2.8-.9c0,0-.2,0-.3.1-1,2-3.4,3.5-5.8,3.5s-4.7-2.2-4.6-5.3c0-.1.1-.2.2-.2h14c0-.3.1-.5.2-.6,1.2-5.9-1.2-10.1-6.5-10.1ZM177.4,143h-10.6c-.1,0-.2-.1-.1-.2,1.2-2.9,3.7-4.8,6.3-4.8s4.6,1.7,4.6,4.8c0,.1-.1.2-.2.2Z"/><path d="M203.3,135.5h-3.7c-.1,0-.2,0-.1-.2l.9-4.3c0-.1,0-.2-.1-.2h-2.4c-.1,0-.2,0-.2.2l-.5,2.2c-.3,1.3-1.3,2.3-2.5,2.3h-5.1c-.1,0-.2,0-.1-.2l.9-4.3c0-.1,0-.2-.1-.2h-2.4c-.1,0-.2,0-.2.2l-.5,2.2c-.3,1.3-1.3,2.3-2.5,2.3h-1.2l-.6,2.7c0,.1,0,.2.1.2h2.6c.1,0,.2,0,.1.2l-2.3,11c-.6,2.8,1,4.7,4,4.7s1.4,0,2-.3c0,0,.2,0,.2-.2l.5-2.6c0-.1,0-.2-.2-.2-.4.1-.9.2-1.4.2-1.5,0-2.3-.9-2-2.3l2.2-10.5c0-.1.1-.2.2-.2h6.8c.1,0,.2,0,.1.2l-2.3,11c-.6,2.8,1,4.7,4,4.7s1.4,0,2-.3c0,0,.2,0,.2-.2l.5-2.6c0-.1,0-.2-.2-.2-.4.1-.9.2-1.4.2-1.5,0-2.3-.9-2-2.3l2.2-10.5c0-.1.1-.2.2-.2h3.7c.1,0,.2,0,.2-.2l.5-2.5c0-.1,0-.2-.1-.2Z"/><path d="M210.1,128.5c-1.3,0-2.5,1-2.8,2.3-.3,1.4.5,2.3,1.8,2.3s2.5-1,2.8-2.3c.3-1.4-.5-2.3-1.8-2.3Z"/><path d="M209.9,135.5h-2.6c-.1,0-.2,0-.2.2l-3.8,18c0,.1,0,.2.1.2h2.6c.1,0,.2,0,.2-.2l3.8-18c0-.1,0-.2-.1-.2Z"/><path d="M229.9,135.5h-2.9c0,0-.2,0-.2.1l-8.2,14.4c0,.2-.3.2-.3,0l-2.1-14.4c0,0,0-.1-.1-.1h-3.1c-.1,0-.2.1-.2.2l3.1,18c0,0,0,.1.1.1h3.2c0,0,.2,0,.2-.1l10.6-18c0-.1,0-.2-.1-.2Z"/><path d="M240.4,135.1c-5.3,0-10,4-11.2,9.6-1.2,5.6,1.8,9.6,7.1,9.6s10-4,11.2-9.6c1.2-5.6-1.8-9.6-7.1-9.6ZM244.4,144.7c-.8,3.9-4,6.7-7.5,6.7s-5.5-2.8-4.7-6.7c.8-3.9,4-6.8,7.5-6.8s5.5,2.8,4.7,6.8Z"/></svg></a><a href="https://www.llumcollettivo.eu/">llumcollettivo.eu</a></div>
   <main>
   <header>
-    <span class="kicker" id="kick">Open Sound 2026 · Matera</span>
+    <span class="kicker" id="kick">Open Sound Festival 2026</span>
     <h1>Monta il carosello</h1>
     <div class="tabs" id="tabs" role="tablist"></div>
   </header>
@@ -225,7 +226,7 @@ pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--sans)
     </div>
     <div class="savebar"><input id="pTitle" maxlength="80" placeholder="Nome della proposta" aria-label="Nome della proposta"><button class="btn small" id="pUpd" type="button" hidden>Aggiorna proposta</button><button class="btn small" id="pSave" type="button">Salva proposta</button><button class="btn ghost small" id="pLink" type="button">Copia link</button><button class="btn ghost small" id="pNew" type="button">Nuova vuota</button><span class="st" id="pState"></span></div>
     <div class="bcanvas" id="board"></div>
-    <p class="split-note">Trascina le slide per cambiare l'ordine (dal telefono tieni premuto un attimo), oppure usa le frecce sotto. <svg class="i" aria-hidden="true"><use href="#i-split"/></svg> divide una foto su due slide, <svg class="i" aria-hidden="true"><use href="#i-big"/></svg> la apre in grande, <svg class="i" aria-hidden="true"><use href="#i-x"/></svg> la toglie. Quando la foto è tagliata compaiono i tasti per spostare l'inquadratura.</p>
+    <p class="split-note">Trascina le slide per cambiare l'ordine (dal telefono tieni premuto un attimo), oppure usa le frecce sotto. <svg class="i" aria-hidden="true"><use href="#i-big"/></svg> apre in grande, <svg class="i" aria-hidden="true"><use href="#i-x"/></svg> toglie.</p>
     <span class="hint" id="hint"></span>
   </section>
 
@@ -248,12 +249,12 @@ pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--sans)
     </div>
     <div class="side">
       <h2>Anteprima</h2>
-      <p>Il post come apparirà su Instagram: scorri le slide, doppio tocco per il cuore. Con Inquadra trascini la foto dentro la slide e la ingrandisci.</p>
+      <p id="sideTxt"></p>
     </div>
   </section>
 
   <section class="pool">
-    <h2>Foto e video</h2>
+    <h2 id="poolT">I video</h2>
     <p id="poolTxt"></p>
     <div class="grid" id="grid"></div>
   </section>
@@ -314,29 +315,65 @@ pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--sans)
 const API='https://llum-carosello.igiacomodecaro.workers.dev';
 const PHONE='393389559580', MAX=20;
 const ic=k=>`<svg class="i" aria-hidden="true"><use href="#i-${k}"/></svg>`;
-const mk=(ids,v,pre,dir)=>ids.map(c=>({id:dir+c,code:c,v,pre}));
 const SETS={
- alba:{label:'Day 1 · alba',ev:'OPEN SOUND · DAY 1 ALBA',items:[...mk(['020136','020139','020141','8632','8651','8660','8663','8688','8690','8720','8727','8731','8740','8772','8781','8790','8793','8801','8810','8812','8817','8819','8838','8843','8846','8861'],false,'OpenSound2026_DAY1©llum collettivo-',''),
-   ...mk(['4120','4158','4173','4176'],true,'OpenSound2026_DAY1©llum collettivo-','')]},
- oggi:{label:'19.12',ev:'OPEN SOUND · 19.12',items:[...mk(['9061','9063','9071','9085','9091','9096','9102','9134','9152','9182','9209','9251','9266','9369','9388','9390','9439','9509','9521','9529','9617','9621','9652','9664','9667','9734','9759'],false,'OpenSound2026_DAY1_©llum collettivo-','d2_'),
-   ...mk(['4240','4254','4282','4311','4318','4334','split'],true,'OpenSound2026_DAY1©llum collettivo-','d2v_')]},
- d20:{label:'20.12',ev:'OPEN SOUND · 20.12',items:[...mk(['0040','0093','0160','0226','0297','0363','0601','0669','0715','0861','9829','9853','9860'],false,'OpenSound2026_DAY2_©llum collettivo-','d3_'),
-   ...mk(['4416','4426','4483','4512','4527'],true,'OpenSound2026_DAY2©llum collettivo-','d3v_')]},
- d21:{label:'Day 3 · 21.12',ev:'OPEN SOUND · DAY 3',items:[...mk(['1215','1271','1303','1321','1343','1371','1523','1528','1540','1551','1568','1576','1606','1645','1559','1563','1584','1672'],false,'OpenSound2026_DAY3_©llum collettivo-','d4_'),
-   ...mk(['0040','9829','9853','9860'],false,'OpenSound2026_DAY2_©llum collettivo-','d3_'),
-   ...mk(['Martino_4644','Martino_4654','Martino_4660','Martino_4665','Martino_4671','Martino_4673','Nuhara_4595','Nuhara_4597','Nuhara_4600','Nuhara_4601','Nuhara_4604','Nuhara_4606'],true,'OpenSound2026_DAY3©llum collettivo-','d4v_')]},
- m1:{label:'Miglionico · Day 1',pr:0.6667,ev:'OPEN SOUND · MIGLIONICO DAY 1',items:[...mk(['1854','1864','1900','1915','1953','1963','1975','1990','2019','2022','2029','2038','2088','2097','2104','2131','2148','2154-2','2154','2226','2245','2319','2336','2563','2593','2658','2743'],false,'OpenSound2026_Miglionico_DAY1_©llum collettivo-','m1_'),
-   ...mk(['01_C4752','02_C4753','03_C4756','04_C4763','05_C4768','06_C4773','07_C4776','08_C4788','09_C4792','10_C4817','11_C4821','12_C4821_b','13_C4826','14_C4827','15_C4842','16_C4847'],true,'OPEN SOUND 2026_MIGLIONICO_DAY1©llum collettivo-','m1v_')]},
- c1:{label:'Castello · Miglionico Day 2',ev:'OPEN SOUND · CASTELLO MIGLIONICO DAY 2',items:[...mk(['1757','1777','1778','1783','1822','1840','2430','2433','2435','2439','2445','2872','2874','2878','2883','2884','2889','2892','2901','2903','2911','2914','2918'],false,'OpenSound2026_Miglionico_DAY2_©llum collettivo-','c1_'),...mk(['01','02','03','04'],true,'OPEN SOUND 2026_MIGLIONICO_INTRO©llum collettivo-','c1v_')]},
- f1:{label:'Miglionico · Day 2',ev:'OPEN SOUND · MIGLIONICO DAY 2',items:[...mk(['2926','3020','3028','3106','3112','3192','3338','3377','3393','3469','3521','3534','3550','3629','3650','3738','3759','3778','3801','3890','3905','3916','3949','3970','3998','4022','4025','4057'],false,'OpenSound2026_Miglionico_DAY2_©llum collettivo-','f1_'),...mk(['01_C4888','02_C4903','03_C4908','04_C4923','05_C4935','06_C4938','07_C4939','08_C4951','09_C4993','10_C4996','11_C5006','12_C4992'],true,'OPEN SOUND 2026_MIGLIONICO_DAY2©llum collettivo-','f1v_')]},
- k1:{label:'Kadmonia',ev:'CAROSELLO KADMONIA',kick:'Kadmonia · 30 dic 2026',ar:0.75,items:[{"id": "k1_00_03", "code": "03", "fn": "03.jpg", "v": false, "r": 0.75, "img": "m/k1_00_03.jpg"}, {"id": "k1_01_04", "code": "04", "fn": "04.jpg", "v": false, "r": 0.75, "img": "m/k1_01_04.jpg"}, {"id": "k1_02_05", "code": "05", "fn": "05.jpg", "v": false, "r": 0.75, "img": "m/k1_02_05.jpg"}, {"id": "k1_03_06", "code": "06", "fn": "06.jpg", "v": false, "r": 0.75, "img": "m/k1_03_06.jpg"}, {"id": "k1_04_07", "code": "07", "fn": "07.jpg", "v": false, "r": 0.75, "img": "m/k1_04_07.jpg"}, {"id": "k1v_05_08_Oneohtrix", "code": "08_Oneohtrix", "fn": "08_Oneohtrix.mp4", "v": true, "r": 0.75, "img": "m/k1v_05_08_Oneohtrix.jpg", "vid": "m/k1v_05_08_Oneohtrix.mp4"}, {"id": "k1_06_09", "code": "09", "fn": "09.jpg", "v": false, "r": 0.75, "img": "m/k1_06_09.jpg"}, {"id": "k1_07_10", "code": "10", "fn": "10.jpg", "v": false, "r": 0.75, "img": "m/k1_07_10.jpg"}, {"id": "k1_08_10052026_Chiesa_San_Nicolo_LArena_ABDULL", "code": "10052026_Chiesa_San_…", "fn": "10052026_Chiesa_San_Nicolo╠А_LArena_ABDULLAH_MINIAWY_TRIO_GiacomoDeCaro-07526 (1).jpg", "v": false, "r": 0.6667, "img": "m/k1_08_10052026_Chiesa_San_Nicolo_LArena_ABDULL.jpg"}, {"id": "k1_09_11", "code": "11", "fn": "11.jpg", "v": false, "r": 0.75, "img": "m/k1_09_11.jpg"}, {"id": "k1v_10_12_Senni", "code": "12_Senni", "fn": "12_Senni.mp4", "v": true, "r": 0.75, "img": "m/k1v_10_12_Senni.jpg", "vid": "m/k1v_10_12_Senni.mp4"}, {"id": "k1_11_13", "code": "13", "fn": "13.jpg", "v": false, "r": 0.75, "img": "m/k1_11_13.jpg"}, {"id": "k1_12_14", "code": "14", "fn": "14.jpg", "v": false, "r": 0.75, "img": "m/k1_12_14.jpg"}, {"id": "k1v_13_15_Fennesz", "code": "15_Fennesz", "fn": "15_Fennesz.mp4", "v": true, "r": 0.75, "img": "m/k1v_13_15_Fennesz.jpg", "vid": "m/k1v_13_15_Fennesz.mp4"}, {"id": "k1_14_16", "code": "16", "fn": "16.jpg", "v": false, "r": 0.75, "img": "m/k1_14_16.jpg"}, {"id": "k1_15_17_Abbraccio_sinistra", "code": "17_Abbraccio_sinistra", "fn": "17_Abbraccio_sinistra.jpg", "v": false, "r": 0.75, "img": "m/k1_15_17_Abbraccio_sinistra.jpg"}, {"id": "k1_16_18", "code": "18", "fn": "18.jpg", "v": false, "r": 0.75, "img": "m/k1_16_18.jpg"}, {"id": "k1_17_18_Abbraccio_destra", "code": "18_Abbraccio_destra", "fn": "18_Abbraccio_destra.jpg", "v": false, "r": 0.75, "img": "m/k1_17_18_Abbraccio_destra.jpg"}, {"id": "k1_18_19", "code": "19", "fn": "19.jpg", "v": false, "r": 0.75, "img": "m/k1_18_19.jpg"}, {"id": "k1_19_20", "code": "20", "fn": "20.jpg", "v": false, "r": 0.75, "img": "m/k1_19_20.jpg"}, {"id": "k1_20_O_P_N_2026_1080X1350_StefanoMattea_6", "code": "O.P.N. 2026_1080X135…", "fn": "O.P.N. 2026_1080X1350 _┬йStefanoMattea-6.jpg", "v": false, "r": 0.8, "img": "m/k1_20_O_P_N_2026_1080X1350_StefanoMattea_6.jpg"}, {"id": "k1_21_R0008642", "code": "R0008642", "fn": "R0008642.jpg", "v": false, "r": 0.6665, "img": "m/k1_21_R0008642.jpg"}, {"id": "k1_22_R0008730", "code": "R0008730", "fn": "R0008730.jpg", "v": false, "r": 0.6665, "img": "m/k1_22_R0008730.jpg"}, {"id": "k1_23_Senza_nome", "code": "Senza nome", "fn": "Senza nome.png", "v": false, "r": 0.6719, "img": "m/k1_23_Senza_nome.jpg"}]}
+ os:{label:'Open Sound 2026',ev:'OPEN SOUND FESTIVAL 2026',kick:'Open Sound Festival 2026',ar:1.3333,items:[
+  {"id":"os_01","code":"C4416","g":"Persico Saba","nm":"laser","d":17,"fn":"01_PersicoSaba_laser_C4416.mp4","v":true,"r":1.3333,"img":"m/os_01.jpg","vid":"m/os_01.mp4","cut":"m/os_01_taglio.mp4"},
+  {"id":"os_02","code":"C4418","g":"Persico Saba","nm":"luci astratte","d":15,"fn":"02_PersicoSaba_luci-astratte_C4418.mp4","v":true,"r":1.3333,"img":"m/os_02.jpg","vid":"m/os_02.mp4"},
+  {"id":"os_03","code":"C4424","g":"Persico Saba","nm":"architettura luci","d":10,"fn":"03_PersicoSaba_architettura-luci_C4424.mp4","v":true,"r":1.3333,"img":"m/os_03.jpg","vid":"m/os_03.mp4","cut":"m/os_03_taglio.mp4"},
+  {"id":"os_04","code":"C4429","g":"Persico Saba","nm":"palco laser","d":8,"fn":"04_PersicoSaba_palco-laser_C4429.mp4","v":true,"r":1.3333,"img":"m/os_04.jpg","vid":"m/os_04.mp4","cut":"m/os_04_taglio.mp4"},
+  {"id":"os_05","code":"C4439","g":"Persico Saba","nm":"visual astratto","d":9,"fn":"05_PersicoSaba_visual-astratto_C4439.mp4","v":true,"r":1.3333,"img":"m/os_05.jpg","vid":"m/os_05.mp4"},
+  {"id":"os_06","code":"C4440","g":"Persico Saba","nm":"palco luci","d":18,"fn":"06_PersicoSaba_palco-luci_C4440.mp4","v":true,"r":1.3333,"img":"m/os_06.jpg","vid":"m/os_06.mp4"},
+  {"id":"os_07","code":"C4084","g":"Contesto · Matera all'alba","nm":"natura","d":12,"fn":"07_Contesto-Matera-alba_natura_C4084.mp4","v":true,"r":1.3333,"img":"m/os_07.jpg","vid":"m/os_07.mp4"},
+  {"id":"os_08","code":"C4087","g":"Contesto · Matera all'alba","nm":"paesaggio","d":10,"fn":"08_Contesto-Matera-alba_paesaggio_C4087.mp4","v":true,"r":1.3333,"img":"m/os_08.jpg","vid":"m/os_08.mp4"},
+  {"id":"os_09","code":"C4100","g":"Contesto · Matera all'alba","nm":"natura","d":4,"fn":"09_Contesto-Matera-alba_natura_C4100.mp4","v":true,"r":1.3333,"img":"m/os_09.jpg","vid":"m/os_09.mp4"},
+  {"id":"os_10","code":"C4119","g":"Contesto · Matera all'alba","nm":"paesaggio","d":9,"fn":"10_Contesto-Matera-alba_paesaggio_C4119.mp4","v":true,"r":1.3333,"img":"m/os_10.jpg","vid":"m/os_10.mp4"},
+  {"id":"os_11","code":"C4134","g":"Contesto · Matera all'alba","nm":"natura","d":10,"fn":"11_Contesto-Matera-alba_natura_C4134.mp4","v":true,"r":1.3333,"img":"m/os_11.jpg","vid":"m/os_11.mp4"},
+  {"id":"os_12","code":"C4136","g":"Contesto · Matera all'alba","nm":"natura","d":8,"fn":"12_Contesto-Matera-alba_natura_C4136.mp4","v":true,"r":1.3333,"img":"m/os_12.jpg","vid":"m/os_12.mp4"},
+  {"id":"os_13","code":"C4151","g":"Contesto · Matera all'alba","nm":"città","d":8,"fn":"13_Contesto-Matera-alba_citta_C4151.mp4","v":true,"r":1.3333,"img":"m/os_13.jpg","vid":"m/os_13.mp4","cut":"m/os_13_taglio.mp4"},
+  {"id":"os_14","code":"C4993","g":"b2b2b","nm":"artisti","d":18,"fn":"14_b2b2b_artisti_C4993.mp4","v":true,"r":1.3333,"img":"m/os_14.jpg","vid":"m/os_14.mp4","cut":"m/os_14_taglio.mp4"},
+  {"id":"os_15","code":"C5004","g":"b2b2b","nm":"pubblico","d":10,"fn":"15_b2b2b_pubblico_C5004.mp4","v":true,"r":1.3333,"img":"m/os_15.jpg","vid":"m/os_15.mp4"},
+  {"id":"os_16","code":"C5012","g":"b2b2b","nm":"pubblico laser","d":17,"fn":"16_b2b2b_pubblico-laser_C5012.mp4","v":true,"r":1.3333,"img":"m/os_16.jpg","vid":"m/os_16.mp4"},
+  {"id":"os_17","code":"C4973","g":"Contesto · Archivio Futuro","nm":"installazione pubblico","d":20,"fn":"17_Contesto-ArchivioFuturo_installazione-pubblico_C4973.mp4","v":true,"r":1.3333,"img":"m/os_17.jpg","vid":"m/os_17.mp4"},
+  {"id":"os_18","code":"C4978","g":"Contesto · Archivio Futuro","nm":"installazione","d":16,"fn":"18_Contesto-ArchivioFuturo_installazione_C4978.mp4","v":true,"r":1.3333,"img":"m/os_18.jpg","vid":"m/os_18.mp4","cut":"m/os_18_taglio.mp4"},
+  {"id":"os_19","code":"C4456","g":"Alva Noto","nm":"artista","d":27,"fn":"19_AlvaNoto_artista_C4456.mp4","v":true,"r":1.3333,"img":"m/os_19.jpg","vid":"m/os_19.mp4","cut":"m/os_19_taglio.mp4"},
+  {"id":"os_20","code":"C4459","g":"Alva Noto","nm":"pubblico","d":8,"fn":"20_AlvaNoto_pubblico_C4459.mp4","v":true,"r":1.3333,"img":"m/os_20.jpg","vid":"m/os_20.mp4"},
+  {"id":"os_21","code":"C4461","g":"Alva Noto","nm":"visual astratto","d":8,"fn":"21_AlvaNoto_visual-astratto_C4461.mp4","v":true,"r":1.3333,"img":"m/os_21.jpg","vid":"m/os_21.mp4"},
+  {"id":"os_22","code":"C4466","g":"Alva Noto","nm":"artista","d":27,"fn":"22_AlvaNoto_artista_C4466.mp4","v":true,"r":1.3333,"img":"m/os_22.jpg","vid":"m/os_22.mp4"},
+  {"id":"os_23","code":"C4471","g":"Alva Noto","nm":"visual astratto","d":8,"fn":"23_AlvaNoto_visual-astratto_C4471.mp4","v":true,"r":1.3333,"img":"m/os_23.jpg","vid":"m/os_23.mp4"},
+  {"id":"os_24","code":"C4483","g":"Alva Noto","nm":"palco","d":23,"fn":"24_AlvaNoto_palco_C4483.mp4","v":true,"r":1.3333,"img":"m/os_24.jpg","vid":"m/os_24.mp4"},
+  {"id":"os_25","code":"C4489","g":"Alva Noto","nm":"visual pubblico","d":8,"fn":"25_AlvaNoto_visual-pubblico_C4489.mp4","v":true,"r":1.3333,"img":"m/os_25.jpg","vid":"m/os_25.mp4","cut":"m/os_25_taglio.mp4"},
+  {"id":"os_26","code":"C4465","g":"Alva Noto","nm":"luci astratte","d":8,"fn":"26_AlvaNoto_luci-astratte_C4465.mp4","v":true,"r":1.3333,"img":"m/os_26.jpg","vid":"m/os_26.mp4"},
+  {"id":"os_27","code":"C4566","g":"Alva Noto, talk","nm":"architettura","d":12,"fn":"27_AlvaNoto-talk_architettura_C4566.mp4","v":true,"r":1.3333,"img":"m/os_27.jpg","vid":"m/os_27.mp4"},
+  {"id":"os_28","code":"C4356","g":"Contesto · Matera, secondo giorno","nm":"proiezione pubblico","d":29,"fn":"28_Contesto-Matera-D2_proiezione-pubblico_C4356.mp4","v":true,"r":1.3333,"img":"m/os_28.jpg","vid":"m/os_28.mp4"},
+  {"id":"os_29","code":"C4374","g":"Contesto · Matera, secondo giorno","nm":"città","d":24,"fn":"29_Contesto-Matera-D2_citta_C4374.mp4","v":true,"r":1.3333,"img":"m/os_29.jpg","vid":"m/os_29.mp4","cut":"m/os_29_taglio.mp4"},
+  {"id":"os_30","code":"C4384","g":"Contesto · Matera, secondo giorno","nm":"talk","d":17,"fn":"30_Contesto-Matera-D2_talk_C4384.mp4","v":true,"r":1.3333,"img":"m/os_30.jpg","vid":"m/os_30.mp4"},
+  {"id":"os_31","code":"C4404","g":"Contesto · Matera, secondo giorno","nm":"pubblico","d":15,"fn":"31_Contesto-Matera-D2_pubblico_C4404.mp4","v":true,"r":1.3333,"img":"m/os_31.jpg","vid":"m/os_31.mp4"},
+  {"id":"os_32","code":"C4198","g":"Contesto · Matera di sera","nm":"città","d":9,"fn":"32_Contesto-Matera-sera_citta_C4198.mp4","v":true,"r":1.3333,"img":"m/os_32.jpg","vid":"m/os_32.mp4"},
+  {"id":"os_33","code":"C4338","g":"Contesto · Matera di sera","nm":"città","d":5,"fn":"33_Contesto-Matera-sera_citta_C4338.mp4","v":true,"r":1.3333,"img":"m/os_33.jpg","vid":"m/os_33.mp4"},
+  {"id":"os_34","code":"C4500","g":"Altea","nm":"palco pubblico","d":54,"fn":"34_Altea_palco-pubblico_C4500.mp4","v":true,"r":1.3333,"img":"m/os_34.jpg","vid":"m/os_34.mp4"},
+  {"id":"os_35","code":"C4505","g":"Altea","nm":"artista","d":20,"fn":"35_Altea_artista_C4505.mp4","v":true,"r":1.3333,"img":"m/os_35.jpg","vid":"m/os_35.mp4","cut":"m/os_35_taglio.mp4"},
+  {"id":"os_36","code":"C4527","g":"Altea","nm":"pubblico","d":19,"fn":"36_Altea_pubblico_C4527.mp4","v":true,"r":1.3333,"img":"m/os_36.jpg","vid":"m/os_36.mp4"},
+  {"id":"os_37","code":"C4532","g":"Altea","nm":"visual ombre","d":17,"fn":"37_Altea_visual-ombre_C4532.mp4","v":true,"r":1.3333,"img":"m/os_37.jpg","vid":"m/os_37.mp4","cut":"m/os_37_taglio.mp4"},
+  {"id":"os_38","code":"C4534","g":"Altea","nm":"pubblico","d":21,"fn":"38_Altea_pubblico_C4534.mp4","v":true,"r":1.3333,"img":"m/os_38.jpg","vid":"m/os_38.mp4"},
+  {"id":"os_39","code":"C4733","g":"Contesto · Miglionico","nm":"architettura","d":7,"fn":"39_Contesto-Miglionico_architettura_C4733.mp4","v":true,"r":1.3333,"img":"m/os_39.jpg","vid":"m/os_39.mp4","cut":"m/os_39_taglio.mp4"},
+  {"id":"os_40","code":"C4735","g":"Contesto · Miglionico","nm":"installazione","d":6,"fn":"40_Contesto-Miglionico_installazione_C4735.mp4","v":true,"r":1.3333,"img":"m/os_40.jpg","vid":"m/os_40.mp4","cut":"m/os_40_taglio.mp4"},
+  {"id":"os_41","code":"C4798","g":"Contesto · Miglionico","nm":"installazione pubblico","d":5,"fn":"41_Contesto-Miglionico_installazione-pubblico_C4798.mp4","v":true,"r":1.3333,"img":"m/os_41.jpg","vid":"m/os_41.mp4","cut":"m/os_41_taglio.mp4"},
+  {"id":"os_42","code":"C4881","g":"Contesto · Miglionico","nm":"architettura","d":10,"fn":"42_Contesto-Miglionico_architettura_C4881.mp4","v":true,"r":1.3333,"img":"m/os_42.jpg","vid":"m/os_42.mp4"},
+  {"id":"os_43","code":"C4962","g":"Contesto · Miglionico","nm":"pubblico architettura","d":18,"fn":"43_Contesto-Miglionico_pubblico-architettura_C4962.mp4","v":true,"r":1.3333,"img":"m/os_43.jpg","vid":"m/os_43.mp4"},
+  {"id":"os_44","code":"C4834","g":"Nothus","nm":"pubblico laser","d":9,"fn":"44_Nothus_pubblico-laser_C4834.mp4","v":true,"r":1.3333,"img":"m/os_44.jpg","vid":"m/os_44.mp4"},
+  {"id":"os_45","code":"C4844","g":"Nothus","nm":"laser","d":32,"fn":"45_Nothus_laser_C4844.mp4","v":true,"r":1.3333,"img":"m/os_45.jpg","vid":"m/os_45.mp4","cut":"m/os_45_taglio.mp4"},
+  {"id":"os_46","code":"C4847","g":"Nothus","nm":"artista","d":22,"fn":"46_Nothus_artista_C4847.mp4","v":true,"r":1.3333,"img":"m/os_46.jpg","vid":"m/os_46.mp4"},
+  {"id":"os_47","code":"C4935","g":"Sherwood","nm":"luci astratte","d":17,"fn":"47_Sherwood_luci-astratte_C4935.mp4","v":true,"r":1.3333,"img":"m/os_47.jpg","vid":"m/os_47.mp4"},
+  {"id":"os_48","code":"C4951","g":"Sherwood","nm":"artista","d":20,"fn":"48_Sherwood_artista_C4951.mp4","v":true,"r":1.3333,"img":"m/os_48.jpg","vid":"m/os_48.mp4","cut":"m/os_48_taglio.mp4"},
+  {"id":"os_49","code":"C4957","g":"Sherwood","nm":"palco laser","d":33,"fn":"49_Sherwood_palco-laser_C4957.mp4","v":true,"r":1.3333,"img":"m/os_49.jpg","vid":"m/os_49.mp4","cut":"m/os_49_taglio.mp4"},
+  {"id":"os_50","code":"C4575","g":"Contesto · Matera, terzo giorno","nm":"città","d":12,"fn":"50_Contesto-Matera-D3_citta_C4575.mp4","v":true,"r":1.3333,"img":"m/os_50.jpg","vid":"m/os_50.mp4"},
+  {"id":"os_51","code":"C4665","g":"Dimartino","nm":"palco","d":13,"fn":"51_Dimartino_palco_C4665.mp4","v":true,"r":1.3333,"img":"m/os_51.jpg","vid":"m/os_51.mp4","cut":"m/os_51_taglio.mp4"}]}
 };
-const DEFKICK='Open Sound 2026 · Matera';
-let SET='k1';try{const t=localStorage.getItem('llum-set7');if(SETS[t])SET=t}catch(e){}
+const DEFKICK='Open Sound Festival 2026';
+let SET='os';try{const t=localStorage.getItem('llum-set7');if(SETS[t])SET=t}catch(e){}
 let ITEMS,byId,EVENT,KEY,AR=0.8,PR=0.8;
-const poster=x=>x.img||(/^(d[234]v?|[mcf]\d+v?)_/.test(x.id)?`m/${x.id}.jpg${/^c1v_/.test(x.id)?'?3':''}`:(x.v?`m/v_${x.id}.jpg`:`m/p_${x.id}.jpg`));
-const vsrc=x=>x.vid||(/^(d[234]|[mcf]\d+)v_/.test(x.id)?`m/${x.id}.mp4${/^c1v_/.test(x.id)?'?3':''}`:`m/v_${x.id}.mp4`);
-const fname=x=>x.fn||(x.pre+x.code+(x.v?'.mp4':'.jpg'));
+const poster=x=>x.img,vsrc=x=>x.vid;
+const fname=x=>x.fn;
 const ratio=x=>x.r||(x.v?0.8:PR);
 let MUTED=true,seq=[],cur=0,BASE=null,BREV=0,PROPS=[],SHARED=[],SH=[],TEAM='',CROP=false;
 const every=()=>[...SH,...PROPS],find=id=>every().find(p=>p.id===id);
@@ -347,7 +384,7 @@ const pair=i=>{const s=seq[i];if(!s||!s.h)return [i];return s.h==='L'?[i,i+1]:[i
 const cropAxis=s=>{const x=byId[s.id];if(x.v)return null;const fr=s.h?2*AR:AR,r=ratio(x);if(Math.abs(r-fr)<0.01)return null;return r>fr?'x':'y'};
 const nv=(v,d)=>v==null||!isFinite(v)?d:+v;
 function mediaHTML(s,still){const x=byId[s.id];
-  if(x.v&&!still)return `<video class="media" src="${vsrc(x)}" poster="${poster(x)}" ${MUTED?'muted':''} loop playsinline preload="metadata"></video>`;
+  if(x.v&&!still)return `<video class="media" src="${x.cut||vsrc(x)}" poster="${poster(x)}" ${MUTED?'muted':''} loop playsinline preload="metadata"></video>`;
   return `<img class="media${s.h?' half '+s.h:''}" src="${poster(x)}" alt="" ${still?'loading="lazy"':''} style="${frame(s)}">`;}
 function frame(s){const px=nv(s.x,50),py=nv(s.y,50),z=s.h?1:nv(s.z,1);return `object-position:${px}% ${py}%;transform:scale(${z});transform-origin:${px}% ${py}%`}
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -358,14 +395,15 @@ function loadSet(k){SET=k;const S=SETS[k];ITEMS=S.items;byId=Object.fromEntries(
   seq=[];cur=0;BASE=null;setCrop(false);try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.seq)){seq=clean(s.seq);BASE=s.base||null;BREV=+s.brev||0}if(s&&s.who)$('who').value=s.who;}catch(e){}
   fixPairs();
   const nf=ITEMS.filter(x=>!x.v).length,nv=ITEMS.length-nf;
-  $('poolTxt').innerHTML=`${nf} foto${nv?` e ${nv} video`:''}. Tocca per aggiungere, tocca di nuovo per togliere. ${ic('big')} per vederla in grande.`;
-  grid.innerHTML='';ITEMS.forEach(x=>{const b=document.createElement('div');b.className='ph';b.dataset.id=x.id;b.tabIndex=0;b.setAttribute('role','button');
-    b.innerHTML=`<div class="thumb"><img src="${poster(x)}" alt="${x.v?'Video':'Foto'} ${x.code}" loading="lazy">${x.v?'<span class="play"></span>':''}</div><span class="badge"></span><span class="add" aria-hidden="true">${ic('plus')}</span><button type="button" class="zb" aria-label="Guarda grande">${ic('big')}</button><figcaption>${x.v?'video · ':''}${x.code}</figcaption>`;
+  const V=!nf;$('poolT').textContent=V?'I video':'Foto e video';$('cropBtn').hidden=$('splitBtn').hidden=V;$('sideTxt').textContent='Il post come apparirà su Instagram: scorri le slide, doppio tocco per il cuore.'+(V?' Tocca l\'altoparlante per sentire l\'audio. I video già tagliati per il carosello partono dal momento scelto; il video intero si vede ingrandendolo qui sotto.':' Con Inquadra trascini la foto dentro la slide e la ingrandisci.');
+  $('poolTxt').innerHTML=`${[nf?nf+' foto':'',nv?nv+' video':''].filter(Boolean).join(' e ')}. Tocca per aggiungere, tocca di nuovo per togliere. ${ic('big')} per vedere in grande.`;
+  grid.innerHTML='';let G='';ITEMS.forEach(x=>{if(x.g&&x.g!==G){G=x.g;const t=document.createElement('h3');t.className='gt';t.textContent=G;grid.appendChild(t)}const b=document.createElement('div');b.className='ph';b.dataset.id=x.id;b.tabIndex=0;b.setAttribute('role','button');
+    b.innerHTML=`<div class="thumb"><img src="${poster(x)}" alt="${x.v?'Video':'Foto'} ${x.g||''} ${x.nm||''} ${x.code}" loading="lazy">${x.v?'<span class="play"></span>':''}</div><span class="badge"></span><span class="add" aria-hidden="true">${ic('plus')}</span><button type="button" class="zb" aria-label="Guarda grande">${ic('big')}</button><figcaption>${x.nm?x.nm+' · ':x.v?'video · ':''}${x.code}${x.d?` · ${x.d} s`:''}</figcaption>`;
     grid.appendChild(b);});
   renderTabs();
   PROPS=loadProps(k);pickShared();if(BASE&&!find(BASE))BASE=null;$('pTitle').value=BASE?find(BASE).title:'';
   render();renderProps();}
-function renderTabs(){$('tabs').innerHTML=Object.entries(SETS).map(([k,v])=>{const n=SHARED.filter(p=>p.k===k).length;return `<button type="button" role="tab" data-k="${k}" class="${k===SET?'on':''}" aria-selected="${k===SET}">${v.label}${n?` (${n})`:''}</button>`}).join('')}
+function renderTabs(){$('tabs').hidden=Object.keys(SETS).length<2;$('tabs').innerHTML=Object.entries(SETS).map(([k,v])=>{const n=SHARED.filter(p=>p.k===k).length;return `<button type="button" role="tab" data-k="${k}" class="${k===SET?'on':''}" aria-selected="${k===SET}">${v.label}${n?` (${n})`:''}</button>`}).join('')}
 function fixPairs(){const out=[];for(let i=0;i<seq.length;i++){const s=seq[i];if(s.h==='L'){const n=seq[i+1];if(n&&n.id===s.id&&n.h==='R'){out.push(s,n);i++;}else out.push({id:s.id});}else if(s.h==='R'){out.push({id:s.id});}else out.push(s);}seq=out;}
 grid.addEventListener('click',e=>{const b=e.target.closest('.ph');if(!b)return;if(e.target.closest('.zb')){openLB(ITEMS.map(x=>x.id),ITEMS.findIndex(x=>x.id===b.dataset.id));return}toggle(b.dataset.id)});
 grid.addEventListener('keydown',e=>{const b=e.target.closest('.ph');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggle(b.dataset.id)}});
@@ -385,15 +423,15 @@ function cardHTML(s,i){const x=byId[s.id],ax=cropAxis(s),U=units(),k=U.findIndex
   const tools=`<button type="button" data-b="big" aria-label="Guarda grande">${ic('big')}</button>${x.v?'':`<button type="button" data-b="split" aria-label="${s.h?'Riunisci le due metà':'Dividi su due slide'}">${ic(s.h?'join':'split')}</button>`}${ax&&first?(ax==='y'?'<button type="button" data-b="up" aria-label="Inquadratura più in alto">'+ic('top')+'</button><button type="button" data-b="dn" aria-label="Inquadratura più in basso">'+ic('bot')+'</button>':'<button type="button" data-b="up" aria-label="Inquadratura più a sinistra">'+ic('sx')+'</button><button type="button" data-b="dn" aria-label="Inquadratura più a destra">'+ic('dx')+'</button>'):''}<button type="button" data-b="rm" aria-label="Togli">${ic('x')}</button>`;
   const show=!s.h||s.h==='L',showT=!s.h||s.h==='R',ti=s.h==='R'?i-1:i;
   return `<div class="bc${i===cur?' cur':''}${s.h==='L'?' hl':''}${s.h==='R'?' hr':''}" data-i="${i}"><div class="bf">${mediaHTML(s,true)}${x.v?'<span class="play"></span>':''}</div><span class="k">${i+1}${s.h?(s.h==='L'?' · sx':' · dx'):''}</span>${showT?`<div class="bt">${tools.replace(/data-b=/g,'data-t="'+ti+'" data-b=')}</div>`:''}<div class="bm">${show?`<button type="button" data-b="l" aria-label="Sposta a sinistra"${k===0?' disabled':''}>${ic('l')}</button><button type="button" data-b="r" aria-label="Sposta a destra"${k===U.length-1?' disabled':''}>${ic('r')}</button>`:''}</div></div>`;}
-let BW=200;try{BW=+(localStorage.getItem('llum-bw')||200)||200}catch(e){}
+let BW=240;try{BW=+(localStorage.getItem('llum-bw')||240)||240}catch(e){}
 $('bSize').value=BW;$('bSize').oninput=e=>{BW=+e.target.value;board.style.setProperty('--bw',BW+'px');try{localStorage.setItem('llum-bw',BW)}catch(_){}};
 function renderBoard(){board.style.setProperty('--bw',BW+'px');$('bCount').textContent=seq.length?`${seq.length} slide`:'';
-  if(seq.length&&cur>=seq.length)cur=seq.length-1;board.innerHTML=seq.length?seq.map(cardHTML).join(''):'<div class="bempty">Il carosello è vuoto. Tocca foto e video qui sotto: arrivano qui, in grande.</div>';}
+  if(seq.length&&cur>=seq.length)cur=seq.length-1;board.innerHTML=seq.length?seq.map(cardHTML).join(''):'<div class="bempty">Il carosello è vuoto. Tocca i video qui sotto: arrivano qui, in grande.</div>';}
 function render(){
   const pos={};seq.forEach((s,i)=>{if(pos[s.id]==null)pos[s.id]=i+1});
   grid.querySelectorAll('.ph').forEach(b=>{const p=pos[b.dataset.id];b.classList.toggle('on',!!p);b.querySelector('.badge').textContent=p||'';b.setAttribute('aria-pressed',!!p);b.classList.toggle('full',!p&&seq.length>=MAX)});
   renderBoard();
-  track.innerHTML=seq.length?seq.map((s,i)=>`<div class="slide" aria-label="Slide ${i+1}">${mediaHTML(s)}</div>`).join(''):'<div class="empty"><svg fill="currentColor" aria-hidden="true"><use href="#simbolo"/></svg><span>Il carosello è vuoto.<br>Tocca foto e video qui sotto.</span></div>';
+  track.innerHTML=seq.length?seq.map((s,i)=>`<div class="slide" aria-label="Slide ${i+1}">${mediaHTML(s)}</div>`).join(''):'<div class="empty"><svg fill="currentColor" aria-hidden="true"><use href="#simbolo"/></svg><span>Il carosello è vuoto.<br>Tocca i video qui sotto.</span></div>';
   $('dots').innerHTML=seq.map((_,i)=>`<i class="${i===cur?'on':''}"></i>`).join('');
   $('barN').innerHTML=`<b>${seq.length}</b> nel carosello`;$('open').disabled=!seq.length;save();propState();
   const k=cur;track.scrollLeft=k*track.clientWidth;cur=k;upd(true);requestAnimationFrame(()=>{track.scrollLeft=k*track.clientWidth;cur=k;upd(true)});}
@@ -450,7 +488,7 @@ track.addEventListener('dblclick',()=>{if(seq.length&&!CROP)like()});
 let LB={list:[],i:0};
 function openLB(list,i,ro){LB={list,i:Math.max(0,i)};$('lbAdd').hidden=!!ro;$('lb').hidden=false;document.body.style.overflow='hidden';showLB()}
 function showLB(){const x=byId[LB.list[LB.i]];$('lbImg').innerHTML=x.v?`<video src="${vsrc(x)}" poster="${poster(x)}" controls playsinline autoplay ${MUTED?'muted':''}></video>`:`<img src="${poster(x)}" alt="">`;
-  $('lbCap').textContent=`${LB.i+1}/${LB.list.length} · ${x.v?'video · ':''}${x.code}`;$('lbAdd').textContent=seq.some(s=>s.id===x.id)?'Togli dal carosello':'Aggiungi al carosello'}
+  $('lbCap').textContent=`${LB.i+1}/${LB.list.length} · ${x.g?x.g+' · ':x.v?'video · ':''}${x.code}`;$('lbAdd').textContent=seq.some(s=>s.id===x.id)?'Togli dal carosello':'Aggiungi al carosello'}
 function closeLB(){$('lb').hidden=true;$('lbImg').innerHTML='';document.body.style.overflow=''}
 $('lbClose').onclick=closeLB;$('lbAdd').onclick=()=>{toggle(LB.list[LB.i]);showLB()};
 (function(){let sx=null;const im=$('lbImg');im.addEventListener('pointerdown',e=>{sx=e.clientX});im.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>50){LB.i=Math.max(0,Math.min(LB.list.length-1,LB.i+(dx<0?1:-1)));showLB()}})})();
@@ -499,8 +537,8 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 function loadProps(k){try{const a=JSON.parse(localStorage.getItem('llum-prop-'+k)||'[]');return Array.isArray(a)?a.filter(p=>p&&p.id&&Array.isArray(p.seq)).map(p=>({id:String(p.id),title:String(p.title||''),at:+p.at||0,seq:clean(p.seq)})):[]}catch(e){return []}}
 function storeProps(){let ok=true;try{localStorage.setItem('llum-prop-'+SET,JSON.stringify(PROPS))}catch(e){ok=false;flash('Questo browser non permette di salvare le proposte: inviale con il messaggio.')}renderProps();propState();return ok}
 function freeTitle(t){t=(t||'').trim()||'Proposta '+(every().length+1);let n=t,i=2;while(every().some(p=>p.title===n))n=t+' '+i++;return n}
-function propState(){const b=find(BASE);$('pUpd').hidden=!b;$('pSave').textContent=b?'Salva come nuova':'Salva proposta';$('pSave').disabled=$('pLink').disabled=!seq.length;$('pUpd').disabled=!seq.length||(!!b&&same(b.seq,seq)&&b.title===$('pTitle').value.trim());
-  $('pState').textContent=b?(same(b.seq,seq)?`Stai guardando “${b.title}”.`:`Stai modificando “${b.title}”: ci sono modifiche non salvate nella proposta.`):'';$('tabP').textContent='Proposte'+(every().length?` (${every().length})`:'')}
+function propState(){const b=find(BASE);$('pUpd').hidden=!b||(b.sh&&!b.mine);$('pSave').textContent=b?'Salva come nuova':'Salva proposta';$('pSave').disabled=$('pLink').disabled=!seq.length;$('pUpd').disabled=!seq.length||(!!b&&same(b.seq,seq)&&b.title===$('pTitle').value.trim());
+  $('pState').textContent=b?(same(b.seq,seq)?`Stai guardando “${b.title}”.`:`Stai modificando “${b.title}”: ${b.sh&&!b.mine?`è di ${b.who}, quindi le tue modifiche si salvano come proposta nuova.`:'ci sono modifiche non salvate nella proposta.'}`):'';$('tabP').textContent='Proposte'+(every().length?` (${every().length})`:'')}
 $('pTitle').addEventListener('input',propState);
 $('pSave').onclick=async()=>{if(!seq.length)return;const p={id:uid(),title:freeTitle($('pTitle').value),at:Date.now(),seq:copySeq(seq)};
   if(TEAM){const x=await share(p);if(x===null)return;if(x){BASE=x.id;BREV=x.rev;$('pTitle').value=x.title;save();propState();return flash(`“${x.title}” salvata: ora la vedono tutti.`)}}
@@ -519,10 +557,10 @@ function view(v){const p=v==='p';$('vMonta').hidden=p;$('vProp').hidden=!p;$('ta
 $('tabM').onclick=()=>view('m');$('tabP').onclick=()=>{view('p');sync()};
 const cardProp=(p,i)=>`<article class="prop" data-id="${esc(p.id)}"><div><h3>${esc(p.title)}</h3><span class="meta">${p.sh?`di ${esc(p.who)} · `:''}${p.seq.length} slide · ${p.sh&&p.by!==p.who?`modificata da ${esc(p.by)} · `:''}${new Date(p.at).toLocaleString('it-IT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}${p.id===BASE?' · <span class="now">aperta nel montaggio</span>':''}</span></div>
   <div class="pstrip">${p.seq.map((q,k)=>`<button type="button" class="pmini ${q.h||''}" data-p="look" data-k="${k}" aria-label="Guarda la slide ${k+1}">${mediaHTML(q,true)}${byId[q.id].v?'<span class="play"></span>':''}</button>`).join('')}</div>
-  <div class="prow"><button type="button" class="btn" data-p="open">Apri e modifica</button>${TEAM&&!p.sh?'<button type="button" class="btn ghost" data-p="share">Condividi con tutti</button>':''}<button type="button" class="btn ghost" data-p="link">Copia link</button><button type="button" class="btn ghost" data-p="send">Invia</button><button type="button" class="btn ghost" data-p="dup">Duplica</button><button type="button" class="btn ghost" data-p="ren">Rinomina</button>${p.sh?'':`<button type="button" class="btn ghost" data-p="up" aria-label="Sposta su" ${i?'':'disabled'}>${ic('u')}</button><button type="button" class="btn ghost" data-p="down" aria-label="Sposta giù" ${i<PROPS.length-1?'':'disabled'}>${ic('d')}</button>`}<button type="button" class="btn ghost" data-p="del">Elimina</button></div></article>`;
+  <div class="prow"><button type="button" class="btn" data-p="open">Apri e modifica</button>${TEAM&&!p.sh?'<button type="button" class="btn ghost" data-p="share">Condividi con tutti</button>':''}<button type="button" class="btn ghost" data-p="link">Copia link</button><button type="button" class="btn ghost" data-p="send">Invia</button><button type="button" class="btn ghost" data-p="dup">Duplica</button>${p.sh&&!p.mine?'':'<button type="button" class="btn ghost" data-p="ren">Rinomina</button>'}${p.sh?'':`<button type="button" class="btn ghost" data-p="up" aria-label="Sposta su" ${i?'':'disabled'}>${ic('u')}</button><button type="button" class="btn ghost" data-p="down" aria-label="Sposta giù" ${i<PROPS.length-1?'':'disabled'}>${ic('d')}</button>`}${p.sh&&!p.mine?'':'<button type="button" class="btn ghost" data-p="del">Elimina</button>'}</div></article>`;
 function renderProps(){const none=t=>`<p class="bempty">${t}</p>`;
-  $('pInfo').textContent=TEAM?'Chi ha l\'archivio vede, apre e modifica le stesse proposte. A chi non ce l\'ha manda Copia link: riceve una copia.':'Le proposte restano salvate in questo browser. Per passarne una a qualcun altro, premi Copia link e mandaglielo: chi lo apre riceve la sua copia, già montata.';
-  $('propList').innerHTML=TEAM?`<h2 class="pgroup">Archivio condiviso</h2>${SH.map(cardProp).join('')||none('Ancora nessuna proposta in questa scheda. Monta un carosello e premi Salva proposta: la vedranno tutti.')}${PROPS.length?`<h2 class="pgroup">Solo in questo browser <span>· gli altri non le vedono</span></h2>${PROPS.map(cardProp).join('')}`:''}`
+  $('pInfo').textContent=TEAM?'Qui ci sono le proposte di tutti. Aprine una per guardarla o partire da lì, oppure montane una nuova: premi Salva proposta e la vedono anche gli altri.':'Le proposte restano salvate in questo browser. Per passarne una a qualcun altro, premi Copia link e mandaglielo: chi lo apre riceve la sua copia, già montata.';
+  $('propList').innerHTML=TEAM?`<h2 class="pgroup">Proposte di tutti</h2>${SH.map(cardProp).join('')||none('Ancora nessuna proposta in questa scheda. Monta un carosello e premi Salva proposta: la vedranno tutti.')}${PROPS.length?`<h2 class="pgroup">Solo in questo browser <span>· gli altri non le vedono</span></h2>${PROPS.map(cardProp).join('')}`:''}`
     :PROPS.map(cardProp).join('')||none('Ancora nessuna proposta. Monta un carosello, dagli un nome e premi Salva proposta.');renderTeam()}
 $('propList').addEventListener('click',async e=>{const b=e.target.closest('[data-p]');if(!b)return;const el=b.closest('.prop'),p=find(el.dataset.id),i=PROPS.indexOf(p),a=b.dataset.p;if(!p)return;
   if(a==='look')openLB(p.seq.map(q=>q.id),+b.dataset.k,true);
@@ -539,13 +577,14 @@ $('propList').addEventListener('click',async e=>{const b=e.target.closest('[data
     if(p.sh){const x=await call('DELETE','/p/'+p.id);if(!x||!x.ok)return teamMsg('Archivio non raggiungibile: riprova tra poco.');setShared(SHARED.filter(q=>q.id!==p.id))}else PROPS.splice(i,1);if(p.id===BASE)BASE=null;save();storeProps()}});
 // ---- archivio condiviso
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){return null}};
+const ME=(()=>{let v=LS('llum-me');if(!v){v=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');LS('llum-me',v)}return v})();
 const myName=()=>(LS('llum-who')||'').trim();
 let teamNote='',busy=0,edits=0; // edits: scarta un elenco chiesto prima di una modifica
 function teamMsg(t){teamNote=t;const e=$('team').querySelector('.err');if(e)e.textContent=t}
-async function call(m,path,body){busy++;if(m!=='GET')edits++;try{const r=await fetch(API+path,{method:m,headers:{'x-code':TEAM,...(body?{'content-type':'application/json'}:{})},body:body&&JSON.stringify(body),signal:AbortSignal.timeout(12000)});
-  if(r.status===401){TEAM='';LS('llum-team',null);setShared([]);teamNote='Il codice non è valido: chiedi il link del team a Giacomo.';renderProps();propState();return null}
+async function call(m,path,body){busy++;if(m!=='GET')edits++;try{const r=await fetch(API+path,{method:m,headers:{'x-code':TEAM,'x-me':ME,...(body?{'content-type':'application/json'}:{})},body:body&&JSON.stringify(body),signal:AbortSignal.timeout(12000)});
+  if(r.status===401){TEAM='';LS('llum-team',null);setShared([]);teamNote='Questo link non è più valido: chiedine uno nuovo a Giacomo.';renderProps();propState();return null}
   return {ok:r.ok,status:r.status,data:await r.json()}}catch(e){return null}finally{busy--}}
-const tidy=p=>({id:String(p.id),k:String(p.k),title:String(p.title),who:String(p.who),by:String(p.by),at:+p.at||0,rev:+p.rev||0,seq:Array.isArray(p.seq)?p.seq:[]});
+const tidy=p=>({id:String(p.id),k:String(p.k),title:String(p.title),who:String(p.who),by:String(p.by),at:+p.at||0,rev:+p.rev||0,mine:p.mine!==false,seq:Array.isArray(p.seq)?p.seq:[]});
 function pickShared(){SH=SHARED.filter(p=>p.k===SET).map(p=>({...p,sh:true,seq:clean(p.seq)})).filter(p=>p.seq.length)}
 function setShared(a){SHARED=a.map(tidy).sort((x,y)=>y.at-x.at);LS('llum-shared',JSON.stringify(SHARED));pickShared();renderTabs()}
 const merge=p=>setShared([p,...SHARED.filter(q=>q.id!==p.id)]);
@@ -563,12 +602,12 @@ async function sync(){if(!TEAM||busy)return;const e0=edits,r=await call('GET','/
   else if(clear&&now.rev!==was.rev&&!CROP){seq=copySeq(now.seq);fixPairs();BREV=now.rev;$('pTitle').value=now.title;cur=Math.min(cur,seq.length-1);if($('vProp').hidden){render();flash(`${now.by} ha aggiornato “${now.title}”.`)}else save()}
   propState();if(!$('vProp').hidden&&!$('propList').querySelector('input,[data-c]'))renderProps();return true}
 function renderTeam(){const t=$('team');t.hidden=!API;if(!API)return;const typed=t.querySelector('input')&&t.querySelector('input').value,foc=t.contains(document.activeElement)&&document.activeElement.tagName==='INPUT';
-  t.innerHTML=TEAM?`<p>Sei nell'archivio condiviso${myName()?` come ${esc(myName())}`:''}. Per far entrare qualcuno del team, mandagli il link d'invito.</p><button type="button" class="btn ghost small" id="invite">Copia invito</button><span class="err" aria-live="polite">${esc(teamNote)}</span>`
-    :`<p>Con l'archivio condiviso il team vede le stesse proposte.</p><form><input aria-label="Codice del team" placeholder="Codice del team" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn small">Entra</button></form><span class="err" aria-live="polite">${esc(teamNote)}</span>`;
+  t.innerHTML=TEAM?`<p>${myName()?`Le tue proposte sono firmate ${esc(myName())}. `:''}Per far partecipare qualcun altro, mandagli il link.</p><button type="button" class="btn ghost small" id="invite">Copia il link</button><span class="err" aria-live="polite">${esc(teamNote)}</span>`
+    :`<p>Per vedere le proposte degli altri apri il link che hai ricevuto, oppure scrivi il codice.</p><form><input aria-label="Codice" placeholder="Codice" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn small">Entra</button></form><span class="err" aria-live="polite">${esc(teamNote)}</span>`;
   const f=t.querySelector('form');if(f){const i=f.querySelector('input');if(typed)i.value=typed;if(foc)i.focus();f.onsubmit=e=>{e.preventDefault();if(i.value.trim())join(i.value.trim())}}
-  else $('invite').onclick=async e=>{const b=e.currentTarget,u=location.origin+location.pathname+'#team='+encodeURIComponent(TEAM);try{await navigator.clipboard.writeText(u);b.textContent='Invito copiato';setTimeout(()=>{b.textContent='Copia invito'},2500)}catch(_){prompt('Copia questo link:',u)}}}
+  else $('invite').onclick=async e=>{const b=e.currentTarget,u=location.origin+location.pathname+'#entra='+encodeURIComponent(TEAM);try{await navigator.clipboard.writeText(u);b.textContent='Link copiato';setTimeout(()=>{b.textContent='Copia il link'},2500)}catch(_){prompt('Copia questo link:',u)}}}
 async function join(c){TEAM=c;teamNote='';const ok=await sync();if(ok)LS('llum-team',c);else if(TEAM){TEAM='';teamNote='Archivio non raggiungibile: riprova tra poco.'}renderProps();propState()}
-function readTeam(){const m=location.hash.match(/^#team=([^&]+)/);if(!m||!API)return;history.replaceState(null,'',location.pathname+location.search);view('p');let c='';try{c=decodeURIComponent(m[1])}catch(e){}if(c)join(c)}
+function readTeam(){const m=location.hash.match(/^#(?:team|entra)=([^&]+)/);if(!m||!API)return;history.replaceState(null,'',location.pathname+location.search);view('p');let c='';try{c=decodeURIComponent(m[1])}catch(e){}if(c)join(c)}
 if(API){TEAM=LS('llum-team')||'';if(TEAM)try{SHARED=JSON.parse(LS('llum-shared')||'[]').map(tidy)}catch(e){}
   setInterval(()=>{if(!document.hidden)sync()},15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()})}
 // ---- incolla: ricostruisce la proposta dal messaggio
@@ -596,11 +635,11 @@ function readLink(){const m=location.hash.match(/^#p=([\w-]*)/);if(!m)return;his
   if(!d||!Object.hasOwn(SETS,d.k)||!Array.isArray(d.s)){view('m');flash('Questo link è incompleto: fattelo rimandare.');return}
   if(d.k!==SET)loadSet(d.k);
   const all=d.s.filter(v=>v&&typeof v.id==='string'&&Object.hasOwn(byId,v.id)),q=clean(all),miss=d.s.length-q.length;
-  if(!q.length){view('m');flash('Le foto di questo link non sono nel tool.');return}
+  if(!q.length){view('m');flash('I video di questo link non sono nel tool.');return}
   const title=String(d.t||'').slice(0,80).trim(),kept=keepWork();
   let p=every().find(x=>same(x.seq,q)&&(!title||x.title===title));if(!p){p={id:uid(),title:freeTitle(title||'Proposta ricevuta'),at:Date.now(),seq:q};PROPS.push(p)}
   seq=copySeq(p.seq);fixPairs();cur=0;BASE=p.id;BREV=p.rev||0;$('pTitle').value=p.title;view('m');scrollTo(0,0);
-  if(storeProps())flash(`“${p.title}” aperta dal link e salvata tra le tue proposte.${miss?` ${miss} foto del link non sono nel tool.`:''}${kept?' Il carosello di prima è lì accanto, come bozza.':''}`)}
+  if(storeProps())flash(`“${p.title}” aperta dal link e salvata tra le tue proposte.${miss?` ${miss} video del link non sono nel tool.`:''}${kept?' Il carosello di prima è lì accanto, come bozza.':''}`)}
 loadSet(SET);view('m');readLink();readTeam();sync();addEventListener('hashchange',()=>{readLink();readTeam()});
 </script>
 </body>
