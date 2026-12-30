@@ -26,6 +26,7 @@ Per provarlo in locale: `python3 -m http.server` dentro la cartella e apri http:
 - Slide: `{id, h, x, y, z}`. `h` = 'L' / 'R' per le due metà di una foto divisa (si spostano sempre in coppia); `x`, `y` = inquadratura 0-100; `z` = zoom 1-2.2 (non sulle foto divise). Massimo 20 slide.
 - Proposte: più caroselli per scheda, `{id, title, at, seq}`. Si salvano, aggiornano, duplicano, rinominano, riordinano, eliminano. `BASE` è la proposta aperta nel montaggio. Aprendo un'altra proposta o partendo da zero, il lavoro non salvato diventa una "Bozza".
 - Messaggio WhatsApp (`message()`): titolo, codice `LL-XXXX`, nome proposta, lista numerata con metà, inquadratura e zoom. `parseMsg()` rilegge lo stesso testo e ricostruisce la proposta ("Incolla una proposta"). Se cambi il formato del messaggio, cambia anche `parseMsg()`.
+- Link (`linkFor()` / `readLink()`): "Copia link" mette scheda, nome e slide dopo il `#` dell'indirizzo. Chi lo apre riceve una copia tra le sue proposte, aperta nel montaggio. Gli `id` delle foto non vanno cambiati, o i link vecchi smettono di funzionare.
 - Salvataggio solo nel browser (localStorage): `llum-car-<scheda>` montaggio, `llum-prop-<scheda>` proposte, `llum-set7` scheda aperta, `llum-bw` dimensione slide. Non c'è un archivio condiviso tra persone: per averlo serve un backend.
 
 ## Identità

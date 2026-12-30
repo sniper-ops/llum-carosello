@@ -219,7 +219,7 @@ pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--sans)
       <h2>Il tuo carosello</h2><span class="cnt" id="bCount"></span>
       <label class="bsize" for="bSize">Dimensione <input id="bSize" type="range" min="120" max="360" step="10" value="200"></label>
     </div>
-    <div class="savebar"><input id="pTitle" maxlength="80" placeholder="Nome della proposta" aria-label="Nome della proposta"><button class="btn small" id="pUpd" type="button" hidden>Aggiorna proposta</button><button class="btn small" id="pSave" type="button">Salva proposta</button><button class="btn ghost small" id="pNew" type="button">Nuova vuota</button><span class="st" id="pState"></span></div>
+    <div class="savebar"><input id="pTitle" maxlength="80" placeholder="Nome della proposta" aria-label="Nome della proposta"><button class="btn small" id="pUpd" type="button" hidden>Aggiorna proposta</button><button class="btn small" id="pSave" type="button">Salva proposta</button><button class="btn ghost small" id="pLink" type="button">Copia link</button><button class="btn ghost small" id="pNew" type="button">Nuova vuota</button><span class="st" id="pState"></span></div>
     <div class="bcanvas" id="board"></div>
     <p class="split-note">Trascina le slide per cambiare l'ordine (dal telefono tieni premuto un attimo), oppure usa le frecce sotto. <svg class="i" aria-hidden="true"><use href="#i-split"/></svg> divide una foto su due slide, <svg class="i" aria-hidden="true"><use href="#i-big"/></svg> la apre in grande, <svg class="i" aria-hidden="true"><use href="#i-x"/></svg> la toglie. Quando la foto è tagliata compaiono i tasti per spostare l'inquadratura.</p>
     <span class="hint" id="hint"></span>
@@ -256,7 +256,7 @@ pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--sans)
   </div>
 
   <section id="vProp" hidden>
-    <div class="phead"><p>Le proposte restano salvate in questo browser. Per passarne una a qualcun altro, invia il messaggio: chi lo riceve lo incolla qui e la riapre.</p><button class="btn ghost small" id="pasteOpen" type="button">Incolla una proposta</button></div>
+    <div class="phead"><p>Le proposte restano salvate in questo browser. Per passarne una a qualcun altro, premi Copia link e mandaglielo: chi lo apre riceve la sua copia, già montata.</p><button class="btn ghost small" id="pasteOpen" type="button">Incolla una proposta</button></div>
     <div id="propList"></div>
   </section>
   </main>
@@ -356,7 +356,7 @@ grid.addEventListener('click',e=>{const b=e.target.closest('.ph');if(!b)return;i
 grid.addEventListener('keydown',e=>{const b=e.target.closest('.ph');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggle(b.dataset.id)}});
 function toggle(id){if(seq.some(s=>s.id===id)){seq=seq.filter(s=>s.id!==id);cur=Math.min(cur,Math.max(0,seq.length-1));}
   else{if(seq.length>=MAX)return flash(`Massimo ${MAX} slide: togline una per aggiungerne un'altra.`);seq.push({id});cur=seq.length-1;requestAnimationFrame(()=>{board.scrollLeft=board.scrollWidth})}render();}
-function flash(t){$('hint').textContent=t;clearTimeout(flash.t);flash.t=setTimeout(()=>$('hint').textContent='',4000);}
+function flash(t){$('hint').textContent=t;clearTimeout(flash.t);flash.t=setTimeout(()=>$('hint').textContent='',6000);}
 function removeAt(i){const g=pair(i);seq.splice(g[0],g.length);cur=Math.min(cur,Math.max(0,seq.length-1));render();}
 function splitAt(i){const s=seq[i],x=byId[s.id];if(x.v)return;
   if(s.h){const g=pair(i);seq.splice(g[0],g.length,{id:s.id});cur=g[0];render();return}
@@ -484,7 +484,7 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 function loadProps(k){try{const a=JSON.parse(localStorage.getItem('llum-prop-'+k)||'[]');return Array.isArray(a)?a.filter(p=>p&&p.id&&Array.isArray(p.seq)).map(p=>({id:String(p.id),title:String(p.title||''),at:+p.at||0,seq:clean(p.seq)})):[]}catch(e){return []}}
 function storeProps(){let ok=true;try{localStorage.setItem('llum-prop-'+SET,JSON.stringify(PROPS))}catch(e){ok=false;flash('Questo browser non permette di salvare le proposte: inviale con il messaggio.')}renderProps();propState();return ok}
 function freeTitle(t){t=(t||'').trim()||'Proposta '+(PROPS.length+1);let n=t,i=2;while(PROPS.some(p=>p.title===n))n=t+' '+i++;return n}
-function propState(){const b=PROPS.find(p=>p.id===BASE);$('pUpd').hidden=!b;$('pSave').textContent=b?'Salva come nuova':'Salva proposta';$('pSave').disabled=!seq.length;$('pUpd').disabled=!seq.length||(!!b&&same(b.seq,seq)&&b.title===$('pTitle').value.trim());
+function propState(){const b=PROPS.find(p=>p.id===BASE);$('pUpd').hidden=!b;$('pSave').textContent=b?'Salva come nuova':'Salva proposta';$('pSave').disabled=$('pLink').disabled=!seq.length;$('pUpd').disabled=!seq.length||(!!b&&same(b.seq,seq)&&b.title===$('pTitle').value.trim());
   $('pState').textContent=b?(same(b.seq,seq)?`Stai guardando “${b.title}”.`:`Stai modificando “${b.title}”: ci sono modifiche non salvate nella proposta.`):'';$('tabP').textContent='Proposte'+(PROPS.length?` (${PROPS.length})`:'')}
 $('pTitle').addEventListener('input',propState);
 $('pSave').onclick=()=>{if(!seq.length)return;const p={id:uid(),title:freeTitle($('pTitle').value),at:Date.now(),seq:copySeq(seq)};PROPS.push(p);BASE=p.id;$('pTitle').value=p.title;save();if(storeProps())flash(`“${p.title}” salvata. La trovi in Proposte.`)};
@@ -496,11 +496,12 @@ function view(v){const p=v==='p';$('vMonta').hidden=p;$('vProp').hidden=!p;$('ta
 $('tabM').onclick=()=>view('m');$('tabP').onclick=()=>view('p');
 function renderProps(){$('propList').innerHTML=PROPS.length?PROPS.map((p,i)=>`<article class="prop" data-i="${i}"><div><h3>${esc(p.title)}</h3><span class="meta">${p.seq.length} slide · ${new Date(p.at).toLocaleString('it-IT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}${p.id===BASE?' · <span class="now">aperta nel montaggio</span>':''}</span></div>
   <div class="pstrip">${p.seq.map((q,k)=>`<button type="button" class="pmini ${q.h||''}" data-p="look" data-k="${k}" aria-label="Guarda la slide ${k+1}">${mediaHTML(q,true)}${byId[q.id].v?'<span class="play"></span>':''}</button>`).join('')}</div>
-  <div class="prow"><button type="button" class="btn" data-p="open">Apri e modifica</button><button type="button" class="btn ghost" data-p="send">Invia</button><button type="button" class="btn ghost" data-p="dup">Duplica</button><button type="button" class="btn ghost" data-p="ren">Rinomina</button><button type="button" class="btn ghost" data-p="up" aria-label="Sposta su" ${i?'':'disabled'}>${ic('u')}</button><button type="button" class="btn ghost" data-p="down" aria-label="Sposta giù" ${i<PROPS.length-1?'':'disabled'}>${ic('d')}</button><button type="button" class="btn ghost" data-p="del">Elimina</button></div></article>`).join(''):'<p class="bempty">Ancora nessuna proposta. Monta un carosello, dagli un nome e premi Salva proposta.</p>'}
+  <div class="prow"><button type="button" class="btn" data-p="open">Apri e modifica</button><button type="button" class="btn ghost" data-p="link">Copia link</button><button type="button" class="btn ghost" data-p="send">Invia</button><button type="button" class="btn ghost" data-p="dup">Duplica</button><button type="button" class="btn ghost" data-p="ren">Rinomina</button><button type="button" class="btn ghost" data-p="up" aria-label="Sposta su" ${i?'':'disabled'}>${ic('u')}</button><button type="button" class="btn ghost" data-p="down" aria-label="Sposta giù" ${i<PROPS.length-1?'':'disabled'}>${ic('d')}</button><button type="button" class="btn ghost" data-p="del">Elimina</button></div></article>`).join(''):'<p class="bempty">Ancora nessuna proposta. Monta un carosello, dagli un nome e premi Salva proposta.</p>'}
 $('propList').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const el=b.closest('.prop'),i=+el.dataset.i,p=PROPS[i],a=b.dataset.p;if(!p)return;
   if(a==='look')openLB(p.seq.map(q=>q.id),+b.dataset.k,true);
   if(a==='open'){const k=p.id!==BASE&&keepWork();if(p.id!==BASE||!seq.length){seq=copySeq(p.seq);fixPairs();cur=0}BASE=p.id;$('pTitle').value=p.title;if(k)storeProps();view('m');window.scrollTo(0,0);if(k)flash('Il carosello di prima è tra le proposte, come bozza.')}
   if(a==='send')openSend(p.seq,p.title);
+  if(a==='link')copyLink(b,p.seq,p.title);
   if(a==='dup'){PROPS.splice(i+1,0,{id:uid(),title:freeTitle(p.title+' copia'),at:Date.now(),seq:copySeq(p.seq)});storeProps()}
   if(a==='up'||a==='down'){const j=i+(a==='up'?-1:1);if(PROPS[j]){[PROPS[i],PROPS[j]]=[PROPS[j],PROPS[i]];storeProps()}}
   if(a==='ren'){const h=el.querySelector('h3'),n=document.createElement('input');n.maxLength=80;n.value=p.title;n.setAttribute('aria-label','Nuovo nome');h.replaceWith(n);n.focus();n.select();let done=false;const fin=ok=>{if(done)return;done=true;if(ok&&n.value.trim()){p.title=n.value.trim();if(p.id===BASE)$('pTitle').value=p.title}storeProps()};n.onkeydown=ev=>{if(ev.key==='Enter')fin(true);if(ev.key==='Escape')fin(false)};n.onblur=()=>fin(true)}
@@ -518,7 +519,24 @@ $('pasteGo').onclick=()=>{const r=parseMsg($('pasteTxt').value);if(!r){$('pasteM
   if(r.k!==SET)loadSet(r.k);PROPS.push({id:uid(),title:freeTitle(r.title||(r.from?'Proposta di '+r.from:'')),at:Date.now(),seq:clean(r.seq)});storeProps();
   if(r.miss){$('pasteMsg').textContent=`Aggiunta, ma ${r.miss} file del messaggio non sono nel tool.`}else $('paste').classList.remove('open')};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('paste').classList.remove('open')});
-loadSet(SET);view('m');
+// ---- link: la proposta sta dopo il #, quindi non arriva a nessun server. v=1 in fondo chiude l'indirizzo e segna il formato
+const b64=s=>{let o='';new TextEncoder().encode(s).forEach(c=>o+=String.fromCharCode(c));return btoa(o).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const unb64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)));
+const linkFor=(q,title)=>location.origin+location.pathname+'#p='+b64(JSON.stringify({k:SET,t:title,s:q}))+'&v=1';
+async function copyLink(b,q,title){const u=linkFor(q,title);try{await navigator.clipboard.writeText(u)}catch(e){prompt('Copia questo link:',u);return}
+  b.textContent='Link copiato';setTimeout(()=>{b.textContent='Copia link'},2500)}
+$('pLink').onclick=()=>{if(seq.length)copyLink($('pLink'),seq,$('pTitle').value.trim())};
+function readLink(){const m=location.hash.match(/^#p=([\w-]*)/);if(!m)return;history.replaceState(null,'',location.pathname+location.search);
+  let d=null;try{d=JSON.parse(unb64(m[1]))}catch(e){}
+  if(!d||!Object.hasOwn(SETS,d.k)||!Array.isArray(d.s)){view('m');flash('Questo link è incompleto: fattelo rimandare.');return}
+  if(d.k!==SET)loadSet(d.k);
+  const all=d.s.filter(v=>v&&typeof v.id==='string'&&Object.hasOwn(byId,v.id)),q=clean(all),miss=d.s.length-q.length;
+  if(!q.length){view('m');flash('Le foto di questo link non sono nel tool.');return}
+  const title=String(d.t||'').slice(0,80).trim(),kept=keepWork();
+  let p=PROPS.find(x=>same(x.seq,q)&&(!title||x.title===title));if(!p){p={id:uid(),title:freeTitle(title||'Proposta ricevuta'),at:Date.now(),seq:q};PROPS.push(p)}
+  seq=copySeq(p.seq);fixPairs();cur=0;BASE=p.id;$('pTitle').value=p.title;view('m');scrollTo(0,0);
+  if(storeProps())flash(`“${p.title}” aperta dal link e salvata tra le tue proposte.${miss?` ${miss} foto del link non sono nel tool.`:''}${kept?' Il carosello di prima è lì accanto, come bozza.':''}`)}
+loadSet(SET);view('m');readLink();addEventListener('hashchange',readLink);
 </script>
 </body>
 </html>
