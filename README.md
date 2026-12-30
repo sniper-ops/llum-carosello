@@ -27,7 +27,13 @@ Per provarlo in locale: `python3 -m http.server` dentro la cartella e apri http:
 - Proposte: più caroselli per scheda, `{id, title, at, seq}`. Si salvano, aggiornano, duplicano, rinominano, riordinano, eliminano. `BASE` è la proposta aperta nel montaggio. Aprendo un'altra proposta o partendo da zero, il lavoro non salvato diventa una "Bozza".
 - Messaggio WhatsApp (`message()`): titolo, codice `LL-XXXX`, nome proposta, lista numerata con metà, inquadratura e zoom. `parseMsg()` rilegge lo stesso testo e ricostruisce la proposta ("Incolla una proposta"). Se cambi il formato del messaggio, cambia anche `parseMsg()`.
 - Link (`linkFor()` / `readLink()`): "Copia link" mette scheda, nome e slide dopo il `#` dell'indirizzo. Chi lo apre riceve una copia tra le sue proposte, aperta nel montaggio. Gli `id` delle foto non vanno cambiati, o i link vecchi smettono di funzionare.
-- Salvataggio solo nel browser (localStorage): `llum-car-<scheda>` montaggio, `llum-prop-<scheda>` proposte, `llum-set7` scheda aperta, `llum-bw` dimensione slide. Non c'è un archivio condiviso tra persone: per averlo serve un backend.
+- Salvataggio nel browser (localStorage): `llum-car-<scheda>` montaggio, `llum-prop-<scheda>` proposte, `llum-set7` scheda aperta, `llum-bw` dimensione slide. Le proposte condivise stanno invece nell'archivio, qui sotto.
+
+## Archivio condiviso
+
+- `archivio/`: un Cloudflare Worker (`worker.js`) con database D1 (`schema.sql`). L'indirizzo va in `API` in `index.html`; se è vuoto il tool usa solo le proposte locali.
+- Si entra con il codice del team (segreto `CODE` del Worker, mai nel repo) o con il link d'invito `#team=...`, che lo salva nel browser. Chi ha il codice può vedere, modificare ed eliminare tutto.
+- Le proposte si riscaricano ogni 15 secondi. Se due persone cambiano la stessa, la seconda viene salvata a parte. Quelle eliminate restano nel database con `del = 1`.
 
 ## Identità
 

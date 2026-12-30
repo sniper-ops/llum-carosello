@@ -1,2 +1,6 @@
 .DS_Store
 __pycache__/
+.wrangler/
+.dev.vars
+node_modules/
+ACCESSO-TEAM.txt

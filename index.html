@@ -176,6 +176,10 @@ pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--sans)
 .row{display:flex;gap:10px;flex-wrap:wrap}.row .btn{flex:1 1 200px}.bar .row{flex-wrap:nowrap}.bar .row .btn{flex:none}
 .small-note{font-size:14px;color:var(--muted);margin:0}
 .toast{font-size:15px;color:var(--hi);margin:0}.toast:empty{display:none}
+.team{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;border:1px solid var(--edge);padding:16px;margin-bottom:12px}
+.team p{margin:0;flex:1 1 280px;max-width:60ch}.team form{display:flex;gap:8px;flex:1 1 300px;max-width:460px}.team input{flex:1;min-width:0;min-height:44px}
+.team .err{flex-basis:100%;color:var(--hi);font-size:15px}.team .err:empty{display:none}
+.pgroup{font-size:18px;color:var(--fg);padding-top:22px}.pgroup span{color:var(--muted);font-size:15px}
 #paste textarea{min-height:170px;font-size:16px}
 .lb{position:fixed;inset:0;z-index:40;background:#000;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;padding:max(12px,env(safe-area-inset-top,0px)) var(--b) max(14px,env(safe-area-inset-bottom,0px))}
 .lbtop{display:flex;align-items:center;gap:10px;font-size:15px}
@@ -256,7 +260,8 @@ pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--sans)
   </div>
 
   <section id="vProp" hidden>
-    <div class="phead"><p>Le proposte restano salvate in questo browser. Per passarne una a qualcun altro, premi Copia link e mandaglielo: chi lo apre riceve la sua copia, già montata.</p><button class="btn ghost small" id="pasteOpen" type="button">Incolla una proposta</button></div>
+    <div class="team" id="team" hidden></div>
+    <div class="phead"><p id="pInfo">Le proposte restano salvate in questo browser. Per passarne una a qualcun altro, premi Copia link e mandaglielo: chi lo apre riceve la sua copia, già montata.</p><button class="btn ghost small" id="pasteOpen" type="button">Incolla una proposta</button></div>
     <div id="propList"></div>
   </section>
   </main>
@@ -293,12 +298,20 @@ pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--sans)
   <div class="row"><button class="btn" id="pasteGo" type="button">Aggiungi alle proposte</button><button class="btn ghost" id="pasteClose" type="button">Annulla</button></div>
 </div></div>
 
+<div class="sheet" id="nameS" role="dialog" aria-modal="true" aria-labelledby="nameT"><form class="card" id="nameF">
+  <h3 id="nameT">Come ti chiami?</h3>
+  <label>Così gli altri sanno di chi è la proposta<input id="nameI" autocomplete="given-name" maxlength="40" required></label>
+  <div class="row"><button class="btn" type="submit">Salva per tutti</button><button class="btn ghost" id="nameX" type="button">Annulla</button></div>
+</form></div>
+
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Foto grande">
   <div class="lbtop"><span id="lbCap"></span><button type="button" id="lbClose" aria-label="Chiudi"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
   <div class="lbimg" id="lbImg"></div>
   <div class="lbbar"><button type="button" class="btn" id="lbAdd">Aggiungi al carosello</button></div>
 </div>
 <script>
+// indirizzo dell'archivio condiviso (cartella archivio/). Vuoto = solo proposte locali
+const API='';
 const PHONE='393389559580', MAX=20;
 const ic=k=>`<svg class="i" aria-hidden="true"><use href="#i-${k}"/></svg>`;
 const mk=(ids,v,pre,dir)=>ids.map(c=>({id:dir+c,code:c,v,pre}));
@@ -325,9 +338,10 @@ const poster=x=>x.img||(/^(d[234]v?|[mcf]\d+v?)_/.test(x.id)?`m/${x.id}.jpg${/^c
 const vsrc=x=>x.vid||(/^(d[234]|[mcf]\d+)v_/.test(x.id)?`m/${x.id}.mp4${/^c1v_/.test(x.id)?'?3':''}`:`m/v_${x.id}.mp4`);
 const fname=x=>x.fn||(x.pre+x.code+(x.v?'.mp4':'.jpg'));
 const ratio=x=>x.r||(x.v?0.8:PR);
-let MUTED=true,seq=[],cur=0,BASE=null,PROPS=[],CROP=false;
+let MUTED=true,seq=[],cur=0,BASE=null,BREV=0,PROPS=[],SHARED=[],SH=[],TEAM='',CROP=false;
+const every=()=>[...SH,...PROPS],find=id=>every().find(p=>p.id===id);
 const $=id=>document.getElementById(id);const track=$('track'),grid=$('grid'),board=$('board');
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({seq,base:BASE,who:$('who').value}));localStorage.setItem('llum-set7',SET)}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({seq,base:BASE,brev:BREV,who:$('who').value}));localStorage.setItem('llum-set7',SET)}catch(e){}};
 // ---- forma delle slide: s={id,h:'L'|'R'|undefined,p:0..100}
 const pair=i=>{const s=seq[i];if(!s||!s.h)return [i];return s.h==='L'?[i,i+1]:[i-1,i]};
 const cropAxis=s=>{const x=byId[s.id];if(x.v)return null;const fr=s.h?2*AR:AR,r=ratio(x);if(Math.abs(r-fr)<0.01)return null;return r>fr?'x':'y'};
@@ -337,20 +351,21 @@ function mediaHTML(s,still){const x=byId[s.id];
   return `<img class="media${s.h?' half '+s.h:''}" src="${poster(x)}" alt="" ${still?'loading="lazy"':''} style="${frame(s)}">`;}
 function frame(s){const px=nv(s.x,50),py=nv(s.y,50),z=s.h?1:nv(s.z,1);return `object-position:${px}% ${py}%;transform:scale(${z});transform-origin:${px}% ${py}%`}
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-function clean(list){return (Array.isArray(list)?list:[]).map(v=>typeof v==='string'?{id:v}:v).filter(v=>v&&byId[v.id]).slice(0,MAX).map(v=>{const o={id:v.id};if(v.h==='L'||v.h==='R')o.h=v.h;
+function clean(list){return (Array.isArray(list)?list:[]).map(v=>typeof v==='string'?{id:v}:v).filter(v=>v&&Object.hasOwn(byId,v.id)).slice(0,MAX).map(v=>{const o={id:v.id};if(v.h==='L'||v.h==='R')o.h=v.h;
   if(v.p!=null){const ax=cropAxis(o);if(ax)o[ax]=clamp(+v.p||0,0,100)}['x','y'].forEach(k=>{if(v[k]!=null&&isFinite(v[k]))o[k]=clamp(+v[k],0,100)});if(!o.h&&v.z>1)o.z=clamp(+v.z,1,2.2);return o})}
 function loadSet(k){SET=k;const S=SETS[k];ITEMS=S.items;byId=Object.fromEntries(ITEMS.map(x=>[x.id,x]));EVENT=S.ev;KEY='llum-car-'+k;AR=S.ar||0.8;PR=S.pr||AR;
   document.documentElement.style.setProperty('--ar',String(AR));$('kick').textContent=$('igCap').textContent=S.kick||DEFKICK;
-  seq=[];cur=0;BASE=null;setCrop(false);try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.seq)){seq=clean(s.seq);BASE=s.base||null}if(s&&s.who)$('who').value=s.who;}catch(e){}
+  seq=[];cur=0;BASE=null;setCrop(false);try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.seq)){seq=clean(s.seq);BASE=s.base||null;BREV=+s.brev||0}if(s&&s.who)$('who').value=s.who;}catch(e){}
   fixPairs();
   const nf=ITEMS.filter(x=>!x.v).length,nv=ITEMS.length-nf;
   $('poolTxt').innerHTML=`${nf} foto${nv?` e ${nv} video`:''}. Tocca per aggiungere, tocca di nuovo per togliere. ${ic('big')} per vederla in grande.`;
   grid.innerHTML='';ITEMS.forEach(x=>{const b=document.createElement('div');b.className='ph';b.dataset.id=x.id;b.tabIndex=0;b.setAttribute('role','button');
     b.innerHTML=`<div class="thumb"><img src="${poster(x)}" alt="${x.v?'Video':'Foto'} ${x.code}" loading="lazy">${x.v?'<span class="play"></span>':''}</div><span class="badge"></span><span class="add" aria-hidden="true">${ic('plus')}</span><button type="button" class="zb" aria-label="Guarda grande">${ic('big')}</button><figcaption>${x.v?'video · ':''}${x.code}</figcaption>`;
     grid.appendChild(b);});
-  $('tabs').innerHTML=Object.entries(SETS).map(([k2,v])=>`<button type="button" role="tab" data-k="${k2}" class="${k2===k?'on':''}" aria-selected="${k2===k}">${v.label}</button>`).join('');
-  PROPS=loadProps(k);if(BASE&&!PROPS.some(p=>p.id===BASE))BASE=null;$('pTitle').value=BASE?PROPS.find(p=>p.id===BASE).title:'';
+  renderTabs();
+  PROPS=loadProps(k);pickShared();if(BASE&&!find(BASE))BASE=null;$('pTitle').value=BASE?find(BASE).title:'';
   render();renderProps();}
+function renderTabs(){$('tabs').innerHTML=Object.entries(SETS).map(([k,v])=>{const n=SHARED.filter(p=>p.k===k).length;return `<button type="button" role="tab" data-k="${k}" class="${k===SET?'on':''}" aria-selected="${k===SET}">${v.label}${n?` (${n})`:''}</button>`}).join('')}
 function fixPairs(){const out=[];for(let i=0;i<seq.length;i++){const s=seq[i];if(s.h==='L'){const n=seq[i+1];if(n&&n.id===s.id&&n.h==='R'){out.push(s,n);i++;}else out.push({id:s.id});}else if(s.h==='R'){out.push({id:s.id});}else out.push(s);}seq=out;}
 grid.addEventListener('click',e=>{const b=e.target.closest('.ph');if(!b)return;if(e.target.closest('.zb')){openLB(ITEMS.map(x=>x.id),ITEMS.findIndex(x=>x.id===b.dataset.id));return}toggle(b.dataset.id)});
 grid.addEventListener('keydown',e=>{const b=e.target.closest('.ph');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggle(b.dataset.id)}});
@@ -483,29 +498,79 @@ const uid=()=>'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 function loadProps(k){try{const a=JSON.parse(localStorage.getItem('llum-prop-'+k)||'[]');return Array.isArray(a)?a.filter(p=>p&&p.id&&Array.isArray(p.seq)).map(p=>({id:String(p.id),title:String(p.title||''),at:+p.at||0,seq:clean(p.seq)})):[]}catch(e){return []}}
 function storeProps(){let ok=true;try{localStorage.setItem('llum-prop-'+SET,JSON.stringify(PROPS))}catch(e){ok=false;flash('Questo browser non permette di salvare le proposte: inviale con il messaggio.')}renderProps();propState();return ok}
-function freeTitle(t){t=(t||'').trim()||'Proposta '+(PROPS.length+1);let n=t,i=2;while(PROPS.some(p=>p.title===n))n=t+' '+i++;return n}
-function propState(){const b=PROPS.find(p=>p.id===BASE);$('pUpd').hidden=!b;$('pSave').textContent=b?'Salva come nuova':'Salva proposta';$('pSave').disabled=$('pLink').disabled=!seq.length;$('pUpd').disabled=!seq.length||(!!b&&same(b.seq,seq)&&b.title===$('pTitle').value.trim());
-  $('pState').textContent=b?(same(b.seq,seq)?`Stai guardando “${b.title}”.`:`Stai modificando “${b.title}”: ci sono modifiche non salvate nella proposta.`):'';$('tabP').textContent='Proposte'+(PROPS.length?` (${PROPS.length})`:'')}
+function freeTitle(t){t=(t||'').trim()||'Proposta '+(every().length+1);let n=t,i=2;while(every().some(p=>p.title===n))n=t+' '+i++;return n}
+function propState(){const b=find(BASE);$('pUpd').hidden=!b;$('pSave').textContent=b?'Salva come nuova':'Salva proposta';$('pSave').disabled=$('pLink').disabled=!seq.length;$('pUpd').disabled=!seq.length||(!!b&&same(b.seq,seq)&&b.title===$('pTitle').value.trim());
+  $('pState').textContent=b?(same(b.seq,seq)?`Stai guardando “${b.title}”.`:`Stai modificando “${b.title}”: ci sono modifiche non salvate nella proposta.`):'';$('tabP').textContent='Proposte'+(every().length?` (${every().length})`:'')}
 $('pTitle').addEventListener('input',propState);
-$('pSave').onclick=()=>{if(!seq.length)return;const p={id:uid(),title:freeTitle($('pTitle').value),at:Date.now(),seq:copySeq(seq)};PROPS.push(p);BASE=p.id;$('pTitle').value=p.title;save();if(storeProps())flash(`“${p.title}” salvata. La trovi in Proposte.`)};
-$('pUpd').onclick=()=>{const b=PROPS.find(p=>p.id===BASE);if(!b||!seq.length)return;b.seq=copySeq(seq);b.title=$('pTitle').value.trim()||b.title;b.at=Date.now();$('pTitle').value=b.title;if(storeProps())flash(`“${b.title}” aggiornata.`)};
+$('pSave').onclick=async()=>{if(!seq.length)return;const p={id:uid(),title:freeTitle($('pTitle').value),at:Date.now(),seq:copySeq(seq)};
+  if(TEAM){const x=await share(p);if(x===null)return;if(x){BASE=x.id;BREV=x.rev;$('pTitle').value=x.title;save();propState();return flash(`“${x.title}” salvata: ora la vedono tutti.`)}}
+  PROPS.push(p);BASE=p.id;BREV=0;$('pTitle').value=p.title;save();if(storeProps())flash(TEAM?`Archivio non raggiungibile: “${p.title}” è salvata solo qui. Riprova con Condividi, in Proposte.`:`“${p.title}” salvata. La trovi in Proposte.`)};
+$('pUpd').onclick=async()=>{const b=find(BASE);if(!b||!seq.length)return;const title=$('pTitle').value.trim()||b.title;
+  if(!b.sh){b.seq=copySeq(seq);b.title=title;b.at=Date.now();$('pTitle').value=title;if(storeProps())flash(`“${title}” aggiornata.`);return}
+  const mine=copySeq(seq),x=await put({id:b.id,title,seq:mine},BREV||b.rev);if(x===null)return;
+  if(x.ok){BREV=x.p.rev;$('pTitle').value=x.p.title;save();propState();return flash(`“${x.p.title}” aggiornata per tutti.`)}
+  if(!x.conflict)return flash('Archivio non raggiungibile: la modifica resta nel montaggio, riprova tra poco.');
+  // qualcun altro l'ha cambiata o tolta nel frattempo: nessuna delle due versioni si perde
+  const n=await share({id:uid(),title:freeTitle(title+' · '+myName()),seq:mine});if(n){BASE=n.id;BREV=n.rev;$('pTitle').value=n.title;save();propState();flash(`Nel frattempo ${x.now?(x.now.by||'qualcuno')+' ha cambiato':'qualcuno ha tolto'} “${b.title}”: la tua versione è salvata a parte, come “${n.title}”.`)}};
 // il lavoro non salvato non si perde: diventa una bozza tra le proposte
-function keepWork(){if(seq.length&&!PROPS.some(p=>same(p.seq,seq))){PROPS.push({id:uid(),title:freeTitle('Bozza'),at:Date.now(),seq:copySeq(seq)});return true}return false}
+function keepWork(){if(seq.length&&!every().some(p=>same(p.seq,seq))){PROPS.push({id:uid(),title:freeTitle('Bozza'),at:Date.now(),seq:copySeq(seq)});return true}return false}
 $('pNew').onclick=()=>{const k=keepWork();seq=[];cur=0;BASE=null;$('pTitle').value='';setCrop(false);render();if(k){storeProps();flash('Il carosello di prima è tra le proposte, come bozza.')}};
 function view(v){const p=v==='p';$('vMonta').hidden=p;$('vProp').hidden=!p;$('tabM').classList.toggle('on',!p);$('tabP').classList.toggle('on',p);document.querySelector('.bar').style.display=p?'none':'';if(p){track.querySelectorAll('video').forEach(x=>x.pause());renderProps()}else render()}
-$('tabM').onclick=()=>view('m');$('tabP').onclick=()=>view('p');
-function renderProps(){$('propList').innerHTML=PROPS.length?PROPS.map((p,i)=>`<article class="prop" data-i="${i}"><div><h3>${esc(p.title)}</h3><span class="meta">${p.seq.length} slide · ${new Date(p.at).toLocaleString('it-IT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}${p.id===BASE?' · <span class="now">aperta nel montaggio</span>':''}</span></div>
+$('tabM').onclick=()=>view('m');$('tabP').onclick=()=>{view('p');sync()};
+const cardProp=(p,i)=>`<article class="prop" data-id="${esc(p.id)}"><div><h3>${esc(p.title)}</h3><span class="meta">${p.sh?`di ${esc(p.who)} · `:''}${p.seq.length} slide · ${p.sh&&p.by!==p.who?`modificata da ${esc(p.by)} · `:''}${new Date(p.at).toLocaleString('it-IT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}${p.id===BASE?' · <span class="now">aperta nel montaggio</span>':''}</span></div>
   <div class="pstrip">${p.seq.map((q,k)=>`<button type="button" class="pmini ${q.h||''}" data-p="look" data-k="${k}" aria-label="Guarda la slide ${k+1}">${mediaHTML(q,true)}${byId[q.id].v?'<span class="play"></span>':''}</button>`).join('')}</div>
-  <div class="prow"><button type="button" class="btn" data-p="open">Apri e modifica</button><button type="button" class="btn ghost" data-p="link">Copia link</button><button type="button" class="btn ghost" data-p="send">Invia</button><button type="button" class="btn ghost" data-p="dup">Duplica</button><button type="button" class="btn ghost" data-p="ren">Rinomina</button><button type="button" class="btn ghost" data-p="up" aria-label="Sposta su" ${i?'':'disabled'}>${ic('u')}</button><button type="button" class="btn ghost" data-p="down" aria-label="Sposta giù" ${i<PROPS.length-1?'':'disabled'}>${ic('d')}</button><button type="button" class="btn ghost" data-p="del">Elimina</button></div></article>`).join(''):'<p class="bempty">Ancora nessuna proposta. Monta un carosello, dagli un nome e premi Salva proposta.</p>'}
-$('propList').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const el=b.closest('.prop'),i=+el.dataset.i,p=PROPS[i],a=b.dataset.p;if(!p)return;
+  <div class="prow"><button type="button" class="btn" data-p="open">Apri e modifica</button>${TEAM&&!p.sh?'<button type="button" class="btn ghost" data-p="share">Condividi con tutti</button>':''}<button type="button" class="btn ghost" data-p="link">Copia link</button><button type="button" class="btn ghost" data-p="send">Invia</button><button type="button" class="btn ghost" data-p="dup">Duplica</button><button type="button" class="btn ghost" data-p="ren">Rinomina</button>${p.sh?'':`<button type="button" class="btn ghost" data-p="up" aria-label="Sposta su" ${i?'':'disabled'}>${ic('u')}</button><button type="button" class="btn ghost" data-p="down" aria-label="Sposta giù" ${i<PROPS.length-1?'':'disabled'}>${ic('d')}</button>`}<button type="button" class="btn ghost" data-p="del">Elimina</button></div></article>`;
+function renderProps(){const none=t=>`<p class="bempty">${t}</p>`;
+  $('pInfo').textContent=TEAM?'Chi ha l\'archivio vede, apre e modifica le stesse proposte. A chi non ce l\'ha manda Copia link: riceve una copia.':'Le proposte restano salvate in questo browser. Per passarne una a qualcun altro, premi Copia link e mandaglielo: chi lo apre riceve la sua copia, già montata.';
+  $('propList').innerHTML=TEAM?`<h2 class="pgroup">Archivio condiviso</h2>${SH.map(cardProp).join('')||none('Ancora nessuna proposta in questa scheda. Monta un carosello e premi Salva proposta: la vedranno tutti.')}${PROPS.length?`<h2 class="pgroup">Solo in questo browser <span>· gli altri non le vedono</span></h2>${PROPS.map(cardProp).join('')}`:''}`
+    :PROPS.map(cardProp).join('')||none('Ancora nessuna proposta. Monta un carosello, dagli un nome e premi Salva proposta.');renderTeam()}
+$('propList').addEventListener('click',async e=>{const b=e.target.closest('[data-p]');if(!b)return;const el=b.closest('.prop'),p=find(el.dataset.id),i=PROPS.indexOf(p),a=b.dataset.p;if(!p)return;
   if(a==='look')openLB(p.seq.map(q=>q.id),+b.dataset.k,true);
-  if(a==='open'){const k=p.id!==BASE&&keepWork();if(p.id!==BASE||!seq.length){seq=copySeq(p.seq);fixPairs();cur=0}BASE=p.id;$('pTitle').value=p.title;if(k)storeProps();view('m');window.scrollTo(0,0);if(k)flash('Il carosello di prima è tra le proposte, come bozza.')}
+  if(a==='open'){const k=p.id!==BASE&&keepWork();if(p.id!==BASE||!seq.length){seq=copySeq(p.seq);fixPairs();cur=0;BREV=p.rev||0}BASE=p.id;$('pTitle').value=p.title;if(k)storeProps();view('m');window.scrollTo(0,0);if(k)flash('Il carosello di prima è tra le proposte, come bozza.')}
   if(a==='send')openSend(p.seq,p.title);
   if(a==='link')copyLink(b,p.seq,p.title);
-  if(a==='dup'){PROPS.splice(i+1,0,{id:uid(),title:freeTitle(p.title+' copia'),at:Date.now(),seq:copySeq(p.seq)});storeProps()}
+  if(a==='share'){b.disabled=true;const x=await share(p);b.disabled=false;if(x){PROPS=PROPS.filter(q=>q.id!==p.id);if(BASE===p.id)BREV=x.rev;save();storeProps()}else if(x===false)teamMsg('Archivio non raggiungibile: riprova tra poco.')}
+  if(a==='dup'){PROPS.splice(p.sh?PROPS.length:i+1,0,{id:uid(),title:freeTitle(p.title+' copia'),at:Date.now(),seq:copySeq(p.seq)});storeProps()}
   if(a==='up'||a==='down'){const j=i+(a==='up'?-1:1);if(PROPS[j]){[PROPS[i],PROPS[j]]=[PROPS[j],PROPS[i]];storeProps()}}
-  if(a==='ren'){const h=el.querySelector('h3'),n=document.createElement('input');n.maxLength=80;n.value=p.title;n.setAttribute('aria-label','Nuovo nome');h.replaceWith(n);n.focus();n.select();let done=false;const fin=ok=>{if(done)return;done=true;if(ok&&n.value.trim()){p.title=n.value.trim();if(p.id===BASE)$('pTitle').value=p.title}storeProps()};n.onkeydown=ev=>{if(ev.key==='Enter')fin(true);if(ev.key==='Escape')fin(false)};n.onblur=()=>fin(true)}
-  if(a==='del'){if(!b.dataset.c){b.dataset.c=1;b.textContent='Conferma';setTimeout(()=>{if(b.isConnected){delete b.dataset.c;b.textContent='Elimina'}},3000);return}PROPS.splice(i,1);if(p.id===BASE)BASE=null;save();storeProps()}});
+  if(a==='ren'){const h=el.querySelector('h3'),n=document.createElement('input');n.maxLength=80;n.value=p.title;n.setAttribute('aria-label','Nuovo nome');h.replaceWith(n);n.focus();n.select();let done=false;const fin=async ok=>{if(done)return;done=true;const t=n.value.trim();n.blur();
+      if(ok&&t&&t!==p.title){if(p.sh){const x=await put({id:p.id,title:t,seq:p.seq},p.rev);if(x&&x.ok&&p.id===BASE){if(BREV===p.rev)BREV=x.p.rev;$('pTitle').value=t;save()}else if(x&&!x.ok){await sync();teamMsg(x.conflict?'Qualcuno l\'ha appena cambiata: riprova.':'Archivio non raggiungibile: riprova tra poco.')}}
+        else{p.title=t;if(p.id===BASE)$('pTitle').value=t}}storeProps()};n.onkeydown=ev=>{if(ev.key==='Enter')fin(true);if(ev.key==='Escape')fin(false)};n.onblur=()=>fin(true)}
+  if(a==='del'){if(!b.dataset.c){b.dataset.c=1;b.textContent=p.sh?'Elimina per tutti?':'Conferma';setTimeout(()=>{if(b.isConnected){delete b.dataset.c;b.textContent='Elimina'}},3000);return}
+    if(p.sh){const x=await call('DELETE','/p/'+p.id);if(!x||!x.ok)return teamMsg('Archivio non raggiungibile: riprova tra poco.');setShared(SHARED.filter(q=>q.id!==p.id))}else PROPS.splice(i,1);if(p.id===BASE)BASE=null;save();storeProps()}});
+// ---- archivio condiviso
+const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){return null}};
+const myName=()=>(LS('llum-who')||'').trim();
+let teamNote='',busy=0,edits=0; // edits: scarta un elenco chiesto prima di una modifica
+function teamMsg(t){teamNote=t;const e=$('team').querySelector('.err');if(e)e.textContent=t}
+async function call(m,path,body){busy++;if(m!=='GET')edits++;try{const r=await fetch(API+path,{method:m,headers:{'x-code':TEAM,...(body?{'content-type':'application/json'}:{})},body:body&&JSON.stringify(body),signal:AbortSignal.timeout(12000)});
+  if(r.status===401){TEAM='';LS('llum-team',null);setShared([]);teamNote='Il codice non è valido: chiedi il link del team a Giacomo.';renderProps();propState();return null}
+  return {ok:r.ok,status:r.status,data:await r.json()}}catch(e){return null}finally{busy--}}
+const tidy=p=>({id:String(p.id),k:String(p.k),title:String(p.title),who:String(p.who),by:String(p.by),at:+p.at||0,rev:+p.rev||0,seq:Array.isArray(p.seq)?p.seq:[]});
+function pickShared(){SH=SHARED.filter(p=>p.k===SET).map(p=>({...p,sh:true,seq:clean(p.seq)})).filter(p=>p.seq.length)}
+function setShared(a){SHARED=a.map(tidy).sort((x,y)=>y.at-x.at);LS('llum-shared',JSON.stringify(SHARED));pickShared();renderTabs()}
+const merge=p=>setShared([p,...SHARED.filter(q=>q.id!==p.id)]);
+// null = annullato, {ok}, {conflict}, {} = non raggiungibile
+async function put(p,rev){const who=await askName();if(!who)return null;const r=await call('PUT','/p/'+p.id,{k:p.k||SET,title:p.title,seq:p.seq,who,rev});if(!r)return {};
+  if(r.ok){merge(r.data);if(!$('vProp').hidden)renderProps();return {ok:true,p:r.data}}
+  if(r.status===409){if(r.data.now)merge(r.data.now);else setShared(SHARED.filter(q=>q.id!==p.id));return {conflict:true,now:r.data.now}}return {}}
+async function share(p){const x=await put(p,0);return x===null?null:x.ok?x.p:false}
+function askName(){return new Promise(ok=>{if(myName())return ok(myName());const s=$('nameS'),end=v=>{s.classList.remove('open');$('nameF').onsubmit=$('nameX').onclick=s.onkeydown=null;ok(v)};$('nameI').value=$('who').value;s.classList.add('open');$('nameI').focus();
+  $('nameF').onsubmit=e=>{e.preventDefault();const v=$('nameI').value.trim();if(v){LS('llum-who',v);if(!$('who').value)$('who').value=v;end(v)}};$('nameX').onclick=()=>end(null);s.onkeydown=e=>{if(e.key==='Escape')end(null)}})}
+async function sync(){if(!TEAM||busy)return;const e0=edits,r=await call('GET','/p');if(!TEAM||e0!==edits)return;if(!r||!r.ok){teamMsg('Archivio non raggiungibile: vedi l\'ultima versione scaricata.');return false}
+  const was=find(BASE),clear=was&&was.sh&&same(was.seq,seq)&&was.title===$('pTitle').value.trim(),before=JSON.stringify(SHARED);teamMsg('');setShared(r.data);
+  if(JSON.stringify(SHARED)===before)return true;
+  const now=find(BASE);if(BASE&&!now){BASE=null;save()}
+  else if(clear&&now.rev!==was.rev&&!CROP){seq=copySeq(now.seq);fixPairs();BREV=now.rev;$('pTitle').value=now.title;cur=Math.min(cur,seq.length-1);if($('vProp').hidden){render();flash(`${now.by} ha aggiornato “${now.title}”.`)}else save()}
+  propState();if(!$('vProp').hidden&&!$('propList').querySelector('input,[data-c]'))renderProps();return true}
+function renderTeam(){const t=$('team');t.hidden=!API;if(!API)return;const typed=t.querySelector('input')&&t.querySelector('input').value,foc=t.contains(document.activeElement)&&document.activeElement.tagName==='INPUT';
+  t.innerHTML=TEAM?`<p>Sei nell'archivio condiviso${myName()?` come ${esc(myName())}`:''}. Per far entrare qualcuno del team, mandagli il link d'invito.</p><button type="button" class="btn ghost small" id="invite">Copia invito</button><span class="err" aria-live="polite">${esc(teamNote)}</span>`
+    :`<p>Con l'archivio condiviso il team vede le stesse proposte.</p><form><input aria-label="Codice del team" placeholder="Codice del team" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn small">Entra</button></form><span class="err" aria-live="polite">${esc(teamNote)}</span>`;
+  const f=t.querySelector('form');if(f){const i=f.querySelector('input');if(typed)i.value=typed;if(foc)i.focus();f.onsubmit=e=>{e.preventDefault();if(i.value.trim())join(i.value.trim())}}
+  else $('invite').onclick=async e=>{const b=e.currentTarget,u=location.origin+location.pathname+'#team='+encodeURIComponent(TEAM);try{await navigator.clipboard.writeText(u);b.textContent='Invito copiato';setTimeout(()=>{b.textContent='Copia invito'},2500)}catch(_){prompt('Copia questo link:',u)}}}
+async function join(c){TEAM=c;teamNote='';const ok=await sync();if(ok)LS('llum-team',c);else if(TEAM){TEAM='';teamNote='Archivio non raggiungibile: riprova tra poco.'}renderProps();propState()}
+function readTeam(){const m=location.hash.match(/^#team=([^&]+)/);if(!m||!API)return;history.replaceState(null,'',location.pathname+location.search);view('p');let c='';try{c=decodeURIComponent(m[1])}catch(e){}if(c)join(c)}
+if(API){TEAM=LS('llum-team')||'';if(TEAM)try{SHARED=JSON.parse(LS('llum-shared')||'[]').map(tidy)}catch(e){}
+  setInterval(()=>{if(!document.hidden)sync()},15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()})}
 // ---- incolla: ricostruisce la proposta dal messaggio
 function parseMsg(t){const N=v=>v.normalize('NFC').trim(),rows=[];t.split(/\r?\n/).forEach(l=>{const m=l.match(/^\s*\d+\.\s+(.+)$/);if(m){const a=m[1].split(' · ');rows.push({f:N(a[0]),x:a.slice(1).join(' · ')})}});if(!rows.length)return null;
   let best=null;const ev=N((t.match(/\*?(.+?) · CAROSELLO\*?/)||[])[1]||'').replace(/^\*/,'');
@@ -533,10 +598,10 @@ function readLink(){const m=location.hash.match(/^#p=([\w-]*)/);if(!m)return;his
   const all=d.s.filter(v=>v&&typeof v.id==='string'&&Object.hasOwn(byId,v.id)),q=clean(all),miss=d.s.length-q.length;
   if(!q.length){view('m');flash('Le foto di questo link non sono nel tool.');return}
   const title=String(d.t||'').slice(0,80).trim(),kept=keepWork();
-  let p=PROPS.find(x=>same(x.seq,q)&&(!title||x.title===title));if(!p){p={id:uid(),title:freeTitle(title||'Proposta ricevuta'),at:Date.now(),seq:q};PROPS.push(p)}
-  seq=copySeq(p.seq);fixPairs();cur=0;BASE=p.id;$('pTitle').value=p.title;view('m');scrollTo(0,0);
+  let p=every().find(x=>same(x.seq,q)&&(!title||x.title===title));if(!p){p={id:uid(),title:freeTitle(title||'Proposta ricevuta'),at:Date.now(),seq:q};PROPS.push(p)}
+  seq=copySeq(p.seq);fixPairs();cur=0;BASE=p.id;BREV=p.rev||0;$('pTitle').value=p.title;view('m');scrollTo(0,0);
   if(storeProps())flash(`“${p.title}” aperta dal link e salvata tra le tue proposte.${miss?` ${miss} foto del link non sono nel tool.`:''}${kept?' Il carosello di prima è lì accanto, come bozza.':''}`)}
-loadSet(SET);view('m');readLink();addEventListener('hashchange',readLink);
+loadSet(SET);view('m');readLink();readTeam();sync();addEventListener('hashchange',()=>{readLink();readTeam()});
 </script>
 </body>
 </html>

@@ -1,0 +1,11 @@
+name = "llum-carosello"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+ORIGIN = "https://sniper-ops.github.io"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "llum-carosello"
