@@ -14,10 +14,9 @@
 <style>
 @font-face{font-family:"Apfel Grotezk";src:url(assets/ApfelGrotezk-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Apfel Grotezk";src:url(assets/ApfelGrotezk-Mittel.woff2) format("woff2");font-weight:500 700;font-display:swap}
-@font-face{font-family:"Mazius Display";src:url(assets/MaziusDisplay-Extraitalic.otf) format("opentype");font-style:italic;font-display:swap}
-/* identità di llumcollettivo.eu: cornice nera, grigi neutri, Apfel Grotezk, Mazius corsivo per gli accenti. Nessun colore, nessun angolo tondo. */
+/* identità di llumcollettivo.eu: cornice nera, grigi neutri, Apfel Grotezk. Nessun colore, nessun angolo tondo. */
 :root{--frame:#000;--bg:#0a0a0a;--panel:#141414;--line:#313131;--edge:#6e6e6e;--fg:#cecece;--hi:#fff;--muted:#9a9a9a;
-  --sans:"Apfel Grotezk","Helvetica Neue",Arial,sans-serif;--it:"Mazius Display",Georgia,serif;--b:18px;--slant:-12deg;color-scheme:dark}
+  --sans:"Apfel Grotezk","Helvetica Neue",Arial,sans-serif;--b:18px;--slant:-12deg;color-scheme:dark}
 *{box-sizing:border-box}html,body{margin:0}
 html{background:var(--frame);-webkit-text-size-adjust:100%}
 body{background:var(--frame);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.45;
@@ -35,7 +34,6 @@ header{display:flex;flex-direction:column;gap:14px}
 .kicker{font-size:15px;color:var(--muted)}
 h1,h2,h3{font-weight:400;color:var(--hi);margin:0;text-wrap:balance}
 h1{font-size:clamp(42px,7.4vw,96px);line-height:.98;letter-spacing:-.025em}
-h1 em,h2 em,.card h3 em{font-family:var(--it);font-style:italic;letter-spacing:-.01em}
 h2{font-size:clamp(28px,3.4vw,42px);line-height:1.05;letter-spacing:-.015em}
 .tabs{display:flex;gap:0 24px;flex-wrap:wrap;margin-top:10px}
 .tabs button{border:0;background:none;padding:10px 0;min-height:44px;font-size:16px;cursor:pointer;color:var(--muted);text-align:left}
@@ -104,19 +102,42 @@ input[type=range]::-moz-range-thumb{width:7px;height:22px;background:var(--hi);b
 .side{display:flex;flex-direction:column;gap:14px;min-width:0}
 .side p,.pool p{margin:0;color:var(--muted);max-width:56ch}
 @media (max-width:820px){.builder{grid-template-columns:minmax(0,1fr);gap:20px}.side{order:-1}}
-.phone{position:relative;width:100%;max-width:400px}
+/* post come nell'app di Instagram, tema scuro: font di sistema e misure dell'app, non l'identità llum */
+.phone{width:100%;max-width:400px;background:#000;color:#f5f5f5;font:400 14px/18px -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding-bottom:16px}
+.igtop{display:flex;align-items:center;gap:10px;height:56px;padding:0 4px 0 12px}
+.igav{width:38px;height:38px;border-radius:50%;padding:2px;background:linear-gradient(45deg,#feda75,#fa7e1e 25%,#d62976 55%,#962fbf 80%,#4f5bd5);flex:none}
+.igav span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;border:2px solid #000;background:#0a0a0a}
+.igav svg{width:20px;height:20px;color:#fff}
+.igtop b,.igcap b{font-weight:600}.igtop b{flex:1}
+.ig svg.g{width:24px;height:24px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.igmore{width:44px;height:44px;display:grid;place-items:center}
+.igmedia{position:relative;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.igact{display:flex;align-items:center;padding:0 4px;height:44px}
+.igact button,.igact span{width:40px;height:44px;padding:0;border:0;background:none;color:inherit;display:grid;place-items:center}
+.igact button{cursor:pointer}.igact .sp{flex:1}
+.igact [aria-pressed=true] svg{fill:currentColor}#igLike[aria-pressed=true]{color:#ff3040}
+#igLike[aria-pressed=true] svg{animation:igpop .35s}
+@keyframes igpop{40%{transform:scale(1.2)}70%{transform:scale(.95)}}
+.igcap{padding:2px 12px 0}.igcap small{display:block;font-size:12px;line-height:16px;color:#a8a8a8;margin-top:4px}
+.igheart{position:absolute;inset:0;margin:auto;width:96px;height:96px;fill:#fff;opacity:0;pointer-events:none;filter:drop-shadow(0 2px 12px rgba(0,0,0,.35))}
+.igheart.go{animation:igheart .9s}
+@keyframes igheart{0%{opacity:0;transform:scale(.3)}18%{opacity:1;transform:scale(1.15)}30%,70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.9)}}
 .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:var(--ar);background:var(--panel)}
 .track::-webkit-scrollbar{display:none}
 .track.crop{overflow:hidden;touch-action:none;cursor:move;outline:1px dashed var(--hi);outline-offset:4px}
 .slide{flex:0 0 100%;scroll-snap-align:start;position:relative;overflow:hidden}
 .empty{flex:0 0 100%;display:grid;place-items:center;align-content:center;gap:20px;text-align:center;color:var(--muted);padding:32px}
 .empty svg{width:72px;height:72px;color:var(--line)}
-.nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;padding:0;background:rgba(0,0,0,.78);color:var(--hi);font-size:20px;cursor:pointer;display:grid;place-items:center}
-.nav:hover{background:var(--hi);color:#0a0a0a}.prev{left:0}.next{right:0}
-.count{position:absolute;top:0;right:0}
-.aud{position:absolute;top:0;left:0;border:0;min-height:36px;padding:0 12px;cursor:pointer}
-.dots{display:flex;gap:7px;justify-content:center;padding-top:16px;flex-wrap:wrap}
-.dots i{width:3px;height:14px;background:var(--edge);transform:skewX(var(--slant))}.dots i.on{background:var(--hi)}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:28px;height:28px;border:0;border-radius:50%;padding:0;background:rgba(255,255,255,.8);color:#262626;font-size:14px;cursor:pointer;display:grid;place-items:center}
+.nav::before{content:"";position:absolute;inset:-8px}.prev{left:10px}.next{right:10px}
+@media (hover:none){.nav{display:none}}
+.phone .count{position:absolute;top:12px;right:12px;border-radius:13px;background:rgba(18,18,18,.72);color:#f9f9f9;font-size:12px;line-height:16px;padding:5px 10px;font-variant-numeric:tabular-nums;pointer-events:none;transition:opacity .3s}
+.count.off{opacity:0}
+.phone .aud{position:absolute;right:12px;bottom:12px;width:28px;height:28px;border:0;border-radius:50%;padding:0;background:rgba(38,38,38,.85);color:#fff;display:grid;place-items:center;cursor:pointer}
+.aud::before{content:"";position:absolute;inset:-8px}.ig .aud svg{width:14px;height:14px}
+.dots{display:flex;align-items:center;justify-content:center;height:22px;margin-bottom:-8px}
+.dots i{width:6px;height:6px;margin:0 2px;border-radius:50%;background:#555;transition:transform .2s,width .2s,margin .2s}
+.dots i.on{background:#0095f6}.dots i.md{transform:scale(.67)}.dots i.sm{transform:scale(.4)}.dots i.no{width:0;margin:0}
 .acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:16px}
 .acts label{flex-direction:row;align-items:center;gap:10px}.acts input{width:130px}
 
@@ -176,17 +197,17 @@ pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--sans)
 .pmini.R{margin-left:-6px}
 .prow{display:flex;flex-wrap:wrap;gap:8px}.prow .btn{padding:9px 15px;font-size:15px;min-height:44px}
 [hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-big" viewBox="0 0 16 16"><path d="M9.5 2.5h4v4M13.5 2.5l-4.5 4.5M6.5 13.5h-4v-4M2.5 13.5l4.5-4.5"/></symbol><symbol id="i-split" viewBox="0 0 16 16"><path d="M8 2v12M5.5 8h-4M3.5 6l-2 2 2 2M10.500 8h4M12.500 6l2 2-2 2"/></symbol><symbol id="i-join" viewBox="0 0 16 16"><path d="M8 2v12M1.500 8h4M3.500 6l2 2-2 2M14.500 8h-4M12.500 6l-2 2 2 2"/></symbol><symbol id="i-top" viewBox="0 0 16 16"><path d="M3 2.500h10M8 13.500v-8M5 8.500l3-3 3 3"/></symbol><symbol id="i-bot" viewBox="0 0 16 16"><path d="M3 13.500h10M8 2.500v8M5 7.500l3 3 3-3"/></symbol><symbol id="i-sx" viewBox="0 0 16 16"><path d="M2.500 3v10M13.500 8h-8M8.500 5l-3 3 3 3"/></symbol><symbol id="i-dx" viewBox="0 0 16 16"><path d="M13.500 3v10M2.500 8h8M7.500 5l3 3-3 3"/></symbol><symbol id="i-x" viewBox="0 0 16 16"><path d="M3.500 3.500l9 9M12.500 3.500l-9 9"/></symbol><symbol id="i-l" viewBox="0 0 16 16"><path d="M13.500 8h-11M6.500 4l-4 4 4 4"/></symbol><symbol id="i-r" viewBox="0 0 16 16"><path d="M2.500 8h11M9.500 4l4 4-4 4"/></symbol><symbol id="i-u" viewBox="0 0 16 16"><path d="M8 13.500v-11M4 6.500l4-4 4 4"/></symbol><symbol id="i-d" viewBox="0 0 16 16"><path d="M8 2.500v11M4 9.500l4 4 4-4"/></symbol><symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></symbol><symbol id="simbolo" viewBox="0 0 112 112"><path d="M101.76,25.24l-16.47,77.49c-.09.43.39.77.76.53,15.6-9.94,25.95-27.39,25.95-47.26,0-11.44-3.44-22.07-9.33-30.94-.24-.37-.82-.25-.91.18Z"/><path d="M91.47,12.66C81.02,4.1,67.42-.76,52.67.1,23.77,1.77.69,25.73.02,54.67c-.57,24.65,14.8,45.79,36.51,53.84.29.11.61-.07.67-.37L57.73,11.56c.05-.23.25-.4.49-.4h11.67c.32,0,.56.29.49.6l-21.1,99.26c-.06.29.14.57.43.61,2.07.23,4.16.37,6.29.37,5.12,0,10.07-.7,14.77-1.99.18-.05.32-.2.36-.38L91.64,13.16c.04-.18-.03-.38-.17-.5Z"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-big" viewBox="0 0 16 16"><path d="M9.5 2.5h4v4M13.5 2.5l-4.5 4.5M6.5 13.5h-4v-4M2.5 13.5l4.5-4.5"/></symbol><symbol id="i-split" viewBox="0 0 16 16"><path d="M8 2v12M5.5 8h-4M3.5 6l-2 2 2 2M10.500 8h4M12.500 6l2 2-2 2"/></symbol><symbol id="i-join" viewBox="0 0 16 16"><path d="M8 2v12M1.500 8h4M3.500 6l2 2-2 2M14.500 8h-4M12.500 6l-2 2 2 2"/></symbol><symbol id="i-top" viewBox="0 0 16 16"><path d="M3 2.500h10M8 13.500v-8M5 8.500l3-3 3 3"/></symbol><symbol id="i-bot" viewBox="0 0 16 16"><path d="M3 13.500h10M8 2.500v8M5 7.500l3 3 3-3"/></symbol><symbol id="i-sx" viewBox="0 0 16 16"><path d="M2.500 3v10M13.500 8h-8M8.500 5l-3 3 3 3"/></symbol><symbol id="i-dx" viewBox="0 0 16 16"><path d="M13.500 3v10M2.500 8h8M7.500 5l3 3-3 3"/></symbol><symbol id="i-x" viewBox="0 0 16 16"><path d="M3.500 3.500l9 9M12.500 3.500l-9 9"/></symbol><symbol id="i-l" viewBox="0 0 16 16"><path d="M13.500 8h-11M6.500 4l-4 4 4 4"/></symbol><symbol id="i-r" viewBox="0 0 16 16"><path d="M2.500 8h11M9.500 4l4 4-4 4"/></symbol><symbol id="i-u" viewBox="0 0 16 16"><path d="M8 13.500v-11M4 6.500l4-4 4 4"/></symbol><symbol id="i-d" viewBox="0 0 16 16"><path d="M8 2.500v11M4 9.500l4 4 4-4"/></symbol><symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></symbol><symbol id="i-cl" viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></symbol><symbol id="i-cr" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></symbol><symbol id="simbolo" viewBox="0 0 112 112"><path d="M101.76,25.24l-16.47,77.49c-.09.43.39.77.76.53,15.6-9.94,25.95-27.39,25.95-47.26,0-11.44-3.44-22.07-9.33-30.94-.24-.37-.82-.25-.91.18Z"/><path d="M91.47,12.66C81.02,4.1,67.42-.76,52.67.1,23.77,1.77.69,25.73.02,54.67c-.57,24.65,14.8,45.79,36.51,53.84.29.11.61-.07.67-.37L57.73,11.56c.05-.23.25-.4.49-.4h11.67c.32,0,.56.29.49.6l-21.1,99.26c-.06.29.14.57.43.61,2.07.23,4.16.37,6.29.37,5.12,0,10.07-.7,14.77-1.99.18-.05.32-.2.36-.38L91.64,13.16c.04-.18-.03-.38-.17-.5Z"/></symbol></svg>
 <div class="wrap">
   <div class="top"><a class="logo" href="https://www.llumcollettivo.eu/" aria-label="llum collettivo, vai al sito"><svg viewBox="30.6 25.4 228.4 129.2" fill="currentColor" aria-hidden="true"><path d="M59.2,25.7h-9.4c-.2,0-.4.1-.4.3l-18.4,86.3c0,.3.1.5.4.5h9.4c.2,0,.4-.1.4-.3L59.6,26.2c0-.3-.1-.5-.4-.5Z"/><path d="M86.9,25.7h-9.4c-.2,0-.4.1-.4.3l-18.4,86.3c0,.3.1.5.4.5h9.4c.2,0,.4-.1.4-.3l18.4-86.3c0-.3-.1-.5-.4-.5Z"/><path d="M131,103.3c.2-.3.8-.1.7.3l-.8,8.8c0,.2.2.5.4.5h8.2c.2,0,.4-.1.4-.3l2.4-12.5,10.8-50.8c0-.3-.1-.5-.4-.5h-9.4c-.2,0-.4.1-.4.3l-7.4,34.8c-2.6,12.2-13.1,20-23.2,20s-14.4-7.2-12.3-16.9l8-37.7c0-.3-.1-.5-.4-.5h-9.4c-.2,0-.4.1-.4.3l-8.3,38.9c-3.2,15.3,4.8,26.4,19,26.4s17.8-4.4,22.5-11Z"/><path d="M241,47.2c-9.6,0-19.5,5.6-24.1,13.7-.2.3-.7.2-.8-.1-2-8.2-8.5-13.5-17.7-13.5s-16.8,4.5-21.4,11.3c-.2.3-.8.2-.7-.2l.5-9.1c0-.2-.2-.4-.4-.4h-7.4c-.2,0-.4.1-.4.3l-13.4,63.3c0,.3.1.5.4.5h9.4c.2,0,.4-.1.4-.3l7.2-33.8c2.6-12.2,12.3-21,22.2-21s13.2,7.2,11.1,17.2l-8,37.4c0,.3.1.5.4.5h9.3c.2,0,.4-.1.4-.3l7.2-33.8c2.6-12.2,12.2-21,21.9-21s12.9,6.8,10.8,16.7l-8.1,38c0,.3.1.5.4.5h9.4c.2,0,.4-.1.4-.3l8.3-39.2c3.1-14.4-3.2-26.2-17.3-26.2Z"/><path d="M117.8,135.1c-5,0-9.7,4-10.9,9.6-1.2,5.8,2,9.6,7,9.6s8.3-2.7,9.8-6.6c0,0,0-.2,0-.2l-2.8-.9c-.1,0-.2,0-.3.2-.9,2.8-3.5,4.6-6.2,4.6s-5.2-2.6-4.3-6.7c.8-4,3.9-6.8,7.2-6.8s4.3,1.9,4.1,4.4c0,.1,0,.2.2.1l3.1-.9c0,0,.2-.1.2-.2,0-3.7-2.8-6.3-6.9-6.3Z"/><path d="M137.6,135.1c-5.3,0-10,4-11.2,9.6-1.2,5.6,1.8,9.6,7.1,9.6s10-4,11.2-9.6c1.2-5.6-1.8-9.6-7.1-9.6ZM141.7,144.7c-.8,3.9-4,6.7-7.5,6.7s-5.5-2.8-4.7-6.7c.8-3.9,4-6.8,7.5-6.8s5.5,2.8,4.7,6.8Z"/><path d="M154.5,128.9h-2.6c-.1,0-.2,0-.2.2l-5.2,24.6c0,.1,0,.2.1.2h2.6c.1,0,.2,0,.2-.2l5.2-24.6c0-.1,0-.2-.1-.2Z"/><path d="M162.5,128.9h-2.6c-.1,0-.2,0-.2.2l-5.2,24.6c0,.1,0,.2.1.2h2.6c0,0,.2,0,.2-.2l5.2-24.6c0-.1,0-.2-.1-.2Z"/><path d="M173.8,135.1c-5.1,0-9.7,4.1-10.9,9.7-1.2,5.5,1.6,9.5,6.9,9.5s7.9-2.3,9.5-5.4c0,0,0-.2,0-.2l-2.8-.9c0,0-.2,0-.3.1-1,2-3.4,3.5-5.8,3.5s-4.7-2.2-4.6-5.3c0-.1.1-.2.2-.2h14c0-.3.1-.5.2-.6,1.2-5.9-1.2-10.1-6.5-10.1ZM177.4,143h-10.6c-.1,0-.2-.1-.1-.2,1.2-2.9,3.7-4.8,6.3-4.8s4.6,1.7,4.6,4.8c0,.1-.1.2-.2.2Z"/><path d="M203.3,135.5h-3.7c-.1,0-.2,0-.1-.2l.9-4.3c0-.1,0-.2-.1-.2h-2.4c-.1,0-.2,0-.2.2l-.5,2.2c-.3,1.3-1.3,2.3-2.5,2.3h-5.1c-.1,0-.2,0-.1-.2l.9-4.3c0-.1,0-.2-.1-.2h-2.4c-.1,0-.2,0-.2.2l-.5,2.2c-.3,1.3-1.3,2.3-2.5,2.3h-1.2l-.6,2.7c0,.1,0,.2.1.2h2.6c.1,0,.2,0,.1.2l-2.3,11c-.6,2.8,1,4.7,4,4.7s1.4,0,2-.3c0,0,.2,0,.2-.2l.5-2.6c0-.1,0-.2-.2-.2-.4.1-.9.2-1.4.2-1.5,0-2.3-.9-2-2.3l2.2-10.5c0-.1.1-.2.2-.2h6.8c.1,0,.2,0,.1.2l-2.3,11c-.6,2.8,1,4.7,4,4.7s1.4,0,2-.3c0,0,.2,0,.2-.2l.5-2.6c0-.1,0-.2-.2-.2-.4.1-.9.2-1.4.2-1.5,0-2.3-.9-2-2.3l2.2-10.5c0-.1.1-.2.2-.2h3.7c.1,0,.2,0,.2-.2l.5-2.5c0-.1,0-.2-.1-.2Z"/><path d="M210.1,128.5c-1.3,0-2.5,1-2.8,2.3-.3,1.4.5,2.3,1.8,2.3s2.5-1,2.8-2.3c.3-1.4-.5-2.3-1.8-2.3Z"/><path d="M209.9,135.5h-2.6c-.1,0-.2,0-.2.2l-3.8,18c0,.1,0,.2.1.2h2.6c.1,0,.2,0,.2-.2l3.8-18c0-.1,0-.2-.1-.2Z"/><path d="M229.9,135.5h-2.9c0,0-.2,0-.2.1l-8.2,14.4c0,.2-.3.2-.3,0l-2.1-14.4c0,0,0-.1-.1-.1h-3.1c-.1,0-.2.1-.2.2l3.1,18c0,0,0,.1.1.1h3.2c0,0,.2,0,.2-.1l10.6-18c0-.1,0-.2-.1-.2Z"/><path d="M240.4,135.1c-5.3,0-10,4-11.2,9.6-1.2,5.6,1.8,9.6,7.1,9.6s10-4,11.2-9.6c1.2-5.6-1.8-9.6-7.1-9.6ZM244.4,144.7c-.8,3.9-4,6.7-7.5,6.7s-5.5-2.8-4.7-6.7c.8-3.9,4-6.8,7.5-6.8s5.5,2.8,4.7,6.8Z"/></svg></a><a href="https://www.llumcollettivo.eu/">llumcollettivo.eu</a></div>
   <main>
   <header>
     <span class="kicker" id="kick">Open Sound 2026 · Matera</span>
-    <h1>Monta il <em>carosello</em></h1>
+    <h1>Monta il carosello</h1>
     <div class="tabs" id="tabs" role="tablist"></div>
   </header>
 
@@ -195,7 +216,7 @@ pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--sans)
   <div id="vMonta">
   <section class="board" aria-label="Il tuo carosello">
     <div class="bhead">
-      <h2>Il tuo <em>carosello</em></h2><span class="cnt" id="bCount"></span>
+      <h2>Il tuo carosello</h2><span class="cnt" id="bCount"></span>
       <label class="bsize" for="bSize">Dimensione <input id="bSize" type="range" min="120" max="360" step="10" value="200"></label>
     </div>
     <div class="savebar"><input id="pTitle" maxlength="80" placeholder="Nome della proposta" aria-label="Nome della proposta"><button class="btn small" id="pUpd" type="button" hidden>Aggiorna proposta</button><button class="btn small" id="pSave" type="button">Salva proposta</button><button class="btn ghost small" id="pNew" type="button">Nuova vuota</button><span class="st" id="pState"></span></div>
@@ -206,24 +227,29 @@ pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--sans)
 
   <section class="builder" aria-label="Anteprima">
     <div>
-      <div class="phone">
-        <div class="track" id="track" tabindex="0" aria-label="Anteprima carosello"></div>
-        <span class="count" id="count" hidden></span>
-        <button class="aud" id="aud" type="button" aria-pressed="false">Audio off</button>
-        <button class="nav prev" id="prev" type="button" aria-label="Precedente" hidden><svg class="i" aria-hidden="true"><use href="#i-l"/></svg></button>
-        <button class="nav next" id="next" type="button" aria-label="Successiva" hidden><svg class="i" aria-hidden="true"><use href="#i-r"/></svg></button>
+      <div class="phone ig">
+        <div class="igtop"><div class="igav"><span><svg fill="currentColor" aria-hidden="true"><use href="#simbolo"/></svg></span></div><b>llum_collettivo</b><span class="igmore" aria-hidden="true"><svg class="g" viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><circle cx="6" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18" cy="12" r="1.5"/></svg></span></div>
+        <div class="igmedia">
+          <div class="track" id="track" tabindex="0" aria-label="Anteprima carosello"></div>
+          <span class="count" id="count" hidden></span>
+          <button class="aud" id="aud" type="button" aria-label="Audio" aria-pressed="false"></button>
+          <button class="nav prev" id="prev" type="button" aria-label="Precedente" hidden><svg class="i" aria-hidden="true"><use href="#i-cl"/></svg></button><button class="nav next" id="next" type="button" aria-label="Successiva" hidden><svg class="i" aria-hidden="true"><use href="#i-cr"/></svg></button>
+          <svg class="igheart" id="igHeart" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.792 3.904A4.989 4.989 0 0 1 21.5 9.122c0 3.072-2.652 4.959-5.197 7.222-2.512 2.243-3.865 3.469-4.303 3.752-.477-.309-2.143-1.823-4.303-3.752C5.141 14.072 2.5 12.167 2.5 9.122a4.989 4.989 0 0 1 4.708-5.218 4.21 4.21 0 0 1 3.675 1.941c.84 1.175.98 1.763 1.12 1.763s.278-.588 1.11-1.766a4.17 4.17 0 0 1 3.679-1.938Z"/></svg>
+        </div>
+        <div class="dots" id="dots"></div>
+        <div class="igact"><button type="button" id="igLike" aria-label="Mi piace" aria-pressed="false"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.792 3.904A4.989 4.989 0 0 1 21.5 9.122c0 3.072-2.652 4.959-5.197 7.222-2.512 2.243-3.865 3.469-4.303 3.752-.477-.309-2.143-1.823-4.303-3.752C5.141 14.072 2.5 12.167 2.5 9.122a4.989 4.989 0 0 1 4.708-5.218 4.21 4.21 0 0 1 3.675 1.941c.84 1.175.98 1.763 1.12 1.763s.278-.588 1.11-1.766a4.17 4.17 0 0 1 3.679-1.938Z"/></svg></button><span aria-hidden="true"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.656 17.008a9.993 9.993 0 1 0-3.59 3.615L22 22Z"/></svg></span><span aria-hidden="true"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13.500V9a3 3 0 0 1 3-3h12M16 3l3 3-3 3M20 10.500V15a3 3 0 0 1-3 3H5M8 21l-3-3 3-3"/></svg></span><span aria-hidden="true"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 3 9.218 10.083M11.698 20.334 22 3.001H2l7.218 7.083Z"/></svg></span><i class="sp"></i><button type="button" id="igSave" aria-label="Salva" aria-pressed="false"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21 12 13.440 4 21V3h16Z"/></svg></button></div>
+        <div class="igcap"><b>llum_collettivo</b> <span id="igCap"></span><small>Adesso</small></div>
       </div>
-      <div class="dots" id="dots"></div>
       <div class="acts"><button class="btn ghost small" id="cropBtn" type="button">Inquadra</button><button class="btn ghost small" id="splitBtn" type="button">Dividi in due</button><label id="zoomWrap" hidden>Zoom <input id="zoom" type="range" min="1" max="2.2" step="0.02" value="1"></label></div>
     </div>
     <div class="side">
       <h2>Anteprima</h2>
-      <p>Scorri come su Instagram. Con Inquadra trascini la foto dentro la slide e la ingrandisci.</p>
+      <p>Il post come apparirà su Instagram: scorri le slide, doppio tocco per il cuore. Con Inquadra trascini la foto dentro la slide e la ingrandisci.</p>
     </div>
   </section>
 
   <section class="pool">
-    <h2>Foto e <em>video</em></h2>
+    <h2>Foto e video</h2>
     <p id="poolTxt"></p>
     <div class="grid" id="grid"></div>
   </section>
@@ -246,7 +272,7 @@ pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--sans)
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetT">
   <div class="card">
-    <h3 id="sheetT">Invia a <em>Giacomo</em></h3>
+    <h3 id="sheetT">Invia a Giacomo</h3>
     <label>Il tuo nome<input id="who" autocomplete="name"></label>
     <label>Nota (facoltativa)<textarea id="note"></textarea></label>
     <pre id="msg"></pre>
@@ -261,7 +287,7 @@ pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--sans)
 </div>
 
 <div class="sheet" id="paste" role="dialog" aria-modal="true" aria-labelledby="pasteT"><div class="card">
-  <h3 id="pasteT">Incolla una <em>proposta</em></h3>
+  <h3 id="pasteT">Incolla una proposta</h3>
   <label>Il messaggio WhatsApp intero<textarea id="pasteTxt"></textarea></label>
   <p class="toast" id="pasteMsg" aria-live="polite"></p>
   <div class="row"><button class="btn" id="pasteGo" type="button">Aggiungi alle proposte</button><button class="btn ghost" id="pasteClose" type="button">Annulla</button></div>
@@ -314,7 +340,7 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function clean(list){return (Array.isArray(list)?list:[]).map(v=>typeof v==='string'?{id:v}:v).filter(v=>v&&byId[v.id]).slice(0,MAX).map(v=>{const o={id:v.id};if(v.h==='L'||v.h==='R')o.h=v.h;
   if(v.p!=null){const ax=cropAxis(o);if(ax)o[ax]=clamp(+v.p||0,0,100)}['x','y'].forEach(k=>{if(v[k]!=null&&isFinite(v[k]))o[k]=clamp(+v[k],0,100)});if(!o.h&&v.z>1)o.z=clamp(+v.z,1,2.2);return o})}
 function loadSet(k){SET=k;const S=SETS[k];ITEMS=S.items;byId=Object.fromEntries(ITEMS.map(x=>[x.id,x]));EVENT=S.ev;KEY='llum-car-'+k;AR=S.ar||0.8;PR=S.pr||AR;
-  document.documentElement.style.setProperty('--ar',String(AR));$('kick').textContent=S.kick||DEFKICK;
+  document.documentElement.style.setProperty('--ar',String(AR));$('kick').textContent=$('igCap').textContent=S.kick||DEFKICK;
   seq=[];cur=0;BASE=null;setCrop(false);try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.seq)){seq=clean(s.seq);BASE=s.base||null}if(s&&s.who)$('who').value=s.who;}catch(e){}
   fixPairs();
   const nf=ITEMS.filter(x=>!x.v).length,nv=ITEMS.length-nf;
@@ -387,17 +413,24 @@ function render(){
     if(a==='big')openLB(seq.map(s=>s.id),i);else if(a==='rm')removeAt(i);else if(a==='split')splitAt(i);else if(a==='up')nudge(i,-10);else if(a==='dn')nudge(i,10);else if(a==='l')moveUnit(i,-1);else if(a==='r')moveUnit(i,1);});
 })();
 function markBoard(){board.querySelectorAll('.bc').forEach((c,k)=>c.classList.toggle('cur',k===cur))}
+// pallini come nell'app: una finestra di 5, più piccoli verso i bordi
+let D0=0;function dots(i,T){D0=clamp(D0,Math.max(0,i-4),i);D0=clamp(D0,0,Math.max(0,T-5));const a=D0,b=D0+4;$('dots').style.visibility=T>1?'':'hidden';
+  [...$('dots').children].forEach((d,j)=>d.className=(j===i?'on ':'')+(j<a-1||j>b+1?'no':j<a||j>b?'sm':j!==i&&((j===a&&a>0)||(j===b&&b<T-1))?'md':''))}
 const idx=()=>seq.length?Math.min(seq.length-1,Math.max(0,Math.round(track.scrollLeft/track.clientWidth))):0;
 function upd(force){const T=seq.length,i=T?(force?Math.min(cur,T-1):idx()):0;cur=i;
-  $('count').hidden=!T;$('aud').hidden=!seq.some(s=>byId[s.id].v);$('count').textContent=`${i+1}/${T}`;$('prev').hidden=!T||i===0;$('next').hidden=!T||i>=T-1;
+  $('count').hidden=!T;$('aud').hidden=!T||!byId[seq[i].id].v;if($('count').textContent!==`${i+1}/${T}`){$('count').textContent=`${i+1}/${T}`;$('count').classList.remove('off');clearTimeout(upd.t);upd.t=setTimeout(()=>$('count').classList.add('off'),3000)}$('prev').hidden=!T||i===0;$('next').hidden=!T||i>=T-1;
   const cs=seq[i];$('cropBtn').disabled=!cs||byId[cs.id].v;$('splitBtn').disabled=!cs||byId[cs.id].v;$('splitBtn').textContent=cs&&cs.h?'Riunisci':'Dividi in due';if(cs){$('zoom').value=nv(cs.z,1);$('zoomWrap').hidden=!CROP||!!cs.h}
-  [...$('dots').children].forEach((d,j)=>d.classList.toggle('on',j===i));markBoard();
+  dots(i,T);markBoard();
   track.querySelectorAll('video').forEach(v=>{const s=[...track.children].indexOf(v.parentElement);if(s===i){if(v.paused){const p=v.play();if(p)p.catch(()=>{})}}else if(!v.paused)v.pause();});}
 track.addEventListener('scroll',()=>requestAnimationFrame(()=>{if(!CROP)upd(false)}),{passive:true});
 const go=i=>{setCrop(false);track.scrollTo({left:i*track.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
 $('prev').onclick=()=>go(idx()-1);$('next').onclick=()=>go(idx()+1);
 track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(idx()+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(idx()-1)}});
-track.addEventListener('dblclick',()=>{if(seq.length&&!CROP)openLB(seq.map(s=>s.id),idx())});
+const press=(b,v)=>b.setAttribute('aria-pressed',v);const flip=b=>press(b,b.getAttribute('aria-pressed')!=='true');
+$('igLike').onclick=()=>flip($('igLike'));$('igSave').onclick=()=>flip($('igSave'));
+// doppio tocco = mi piace
+function like(){press($('igLike'),true);const h=$('igHeart');h.classList.remove('go');void h.getBoundingClientRect();h.classList.add('go')}
+track.addEventListener('dblclick',()=>{if(seq.length&&!CROP)like()});
 // ---- foto grande
 let LB={list:[],i:0};
 function openLB(list,i,ro){LB={list,i:Math.max(0,i)};$('lbAdd').hidden=!!ro;$('lb').hidden=false;document.body.style.overflow='hidden';showLB()}
@@ -427,7 +460,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')$('sheet').classList
 ['who','note'].forEach(id=>$(id).addEventListener('input',()=>{refreshMsg();save()}));
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(message());$('toast').textContent='Messaggio copiato.';}
   catch(e){const r=document.createRange();r.selectNodeContents($('msg'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('toast').textContent='Il testo è selezionato: copialo a mano.';}};
-$('aud').onclick=()=>{MUTED=!MUTED;$('aud').textContent=MUTED?'Audio off':'Audio on';$('aud').setAttribute('aria-pressed',!MUTED);track.querySelectorAll('video').forEach(v=>v.muted=MUTED);upd(true);};
+const audIcon=()=>{$('aud').innerHTML=`<svg class="g" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l6 5V4L7 9Z"/><path d="${MUTED?'M17 9.500l5 5M22 9.500l-5 5':'M17 9a4 4 0 0 1 0 6M19.500 6a8 8 0 0 1 0 12'}"/></svg>`};audIcon();
+$('aud').onclick=()=>{MUTED=!MUTED;audIcon();$('aud').setAttribute('aria-pressed',!MUTED);track.querySelectorAll('video').forEach(v=>v.muted=MUTED);upd(true);};
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.k!==SET)loadSet(b.dataset.k)});
 // ---- inquadratura libera e zoom
 function setCrop(v){CROP=v;track.classList.toggle('crop',v);$('cropBtn').textContent=v?'Fatto':'Inquadra';const c=seq[cur];$('zoomWrap').hidden=!v||!c||!!c.h}

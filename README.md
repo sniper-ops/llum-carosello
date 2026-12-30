@@ -9,7 +9,7 @@ Nata per Open Sound 2026 (Matera / Miglionico), poi usata anche per Kadmonia. La
 ## Struttura
 
 - `index.html`: tutto il tool (HTML, CSS, JS in un file). Nessuna risorsa esterna.
-- `assets/`: logo e simbolo di llum collettivo, font del sito (Apfel Grotezk, Mazius Display), icona e immagine per le anteprime dei link.
+- `assets/`: logo e simbolo di llum collettivo, font del sito (Apfel Grotezk), icona e immagine per le anteprime dei link.
 - `m/`: anteprime web di foto e video (non sono gli originali).
 - `tools/make_previews.py`: crea le anteprime da una cartella e stampa la riga da aggiungere a `SETS`.
 
@@ -30,7 +30,7 @@ Per provarlo in locale: `python3 -m http.server` dentro la cartella e apri http:
 
 ## Identità
 
-Presa da llumcollettivo.eu: cornice nera, grigi neutri, nessun colore, nessun angolo tondo. Apfel Grotezk per tutto, Mazius corsivo solo per una parola nei titoli. I trattini obliqui (posizione, cursori) hanno l'inclinazione delle "ll" del logo.
+Presa da llumcollettivo.eu: cornice nera, grigi neutri, nessun colore, nessun angolo tondo. Apfel Grotezk per tutto, senza corsivi (scelta di Giacomo). L'anteprima (`.ig`) fa eccezione: imita un post nell'app di Instagram in tema scuro, con font di sistema. I cursori hanno l'inclinazione delle "ll" del logo.
 
 ## Da sapere
 
