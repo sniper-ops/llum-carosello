@@ -9,3 +9,4 @@ ORIGIN = "https://sniper-ops.github.io"
 [[d1_databases]]
 binding = "DB"
 database_name = "llum-carosello"
+database_id = "dde5910f-e22e-42a4-afa2-232da9632b84"
